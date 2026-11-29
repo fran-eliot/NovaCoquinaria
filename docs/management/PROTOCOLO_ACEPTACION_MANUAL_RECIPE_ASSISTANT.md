@@ -2,7 +2,7 @@
 id: DOC-RA-ACEPTACION-MANUAL-2026
 titulo: Protocolo de aceptación manual de Recipe Assistant
 tipo: gestion
-version: 0.1.1
+version: 0.1.2
 estado: pendiente-de-ejecucion
 ultima_revision: 2026-11-29
 ---
@@ -120,3 +120,25 @@ La advertencia de salida **no es un diálogo personalizado** y su texto lo deter
 - **Aceptación formal global: PENDIENTE.** La matriz principal sigue en `NOT RUN` formal hasta documentar la ficha completa de ejecución, la validación en teléfono real y los resultados requeridos. Las comprobaciones realizadas antes de la integración de las nuevas confirmaciones no acreditan por sí mismas la revisión manual de esos diálogos.
 
 No se autoriza una nueva release por este registro; la decisión requiere los criterios de cierre anteriores.
+
+## Cuarta tanda preliminar — cierre de recorrido en Chrome de escritorio (29-11-2026)
+
+El usuario comunica los siguientes resultados tras ejecutar la cuarta tanda en **ordenador con Google Chrome**. Permanecen sin documentar la versión exacta de Chrome, el sistema operativo, la receta/commit observados y las capturas.
+
+| Caso | Resultado comunicado | Estado |
+|---|---|---|
+| RA-M02 · Visualización y adaptación | Correcto, sin incidencias; comprobación en ventana de escritorio redimensionada, **no en teléfono real** | Preliminar satisfactorio |
+| RA-M15 · Reinicio general | Correcto, sin incidencias | Preliminar satisfactorio |
+| RA-M16 · Transferencias a Planner y Shopping | **Incidencia detectada**; no se ha descrito todavía si afecta a Planner, Shopping, cancelación, confirmación, datos transferidos o navegación | **Incidencia abierta, pendiente de reproducir y caracterizar** |
+| RA-M17 · Accesibilidad básica | Correcto, sin incidencias; no equivale a auditoría formal de accesibilidad ni a pruebas con lector de pantalla | Preliminar satisfactorio |
+| RA-M18 · Errores y recuperación | Correcto, sin incidencias | Preliminar satisfactorio |
+
+### Estado acumulado revisado
+
+- **17/18 casos** comunicados como correctos de forma preliminar en Chrome de escritorio: RA-M01–RA-M15 y RA-M17–RA-M18; **RA-M16 no superado**.
+- **1 incidencia abierta**: RA-M16. Su causa, severidad y pasos de reproducción están pendientes de concretar con la persona que realizó la prueba. No se atribuye automáticamente al código ni se marca como fallo de Planner o Shopping sin evidencia.
+- **0 casos restantes sin resultado comunicado en escritorio**, pero la aceptación del entorno de escritorio **no se considera cerrada** por RA-M16 y los metadatos/evidencias incompletos.
+- **Sin aceptación en dispositivo móvil real**; las pruebas Chromium con viewport simulado y el redimensionamiento de Chrome no la sustituyen.
+- **Estado global: PENDIENTE.** No autoriza nueva release.
+
+Una vez aclarada RA-M16, registrar: pantalla y acción realizada, resultado esperado y observado, receta de origen, estado del diálogo de confirmación, destino en Planner o Shopping y pasos para reproducir. Si se confirma un defecto, asociar la corrección y sus regresiones al registro antes de reconsiderar el cierre.
