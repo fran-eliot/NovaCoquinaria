@@ -114,7 +114,7 @@ La advertencia de salida **no es un diálogo personalizado** y su texto lo deter
 
 ### Balance acumulado al 29-11-2026
 
-- **13/18 casos comprobados preliminarmente sin incidencias declaradas en Chrome de escritorio**: RA-M01, RA-M03–RA-M14, salvo los que no pertenecen a ese intervalo; expresamente RA-M01, RA-M03, RA-M04, RA-M05, RA-M06, RA-M07, RA-M08, RA-M09, RA-M10, RA-M11, RA-M12, RA-M13 y RA-M14.
+- **13/18 casos comprobados preliminarmente sin incidencias declaradas en Chrome de escritorio:** RA-M01 y RA-M03 a RA-M14 (ambos inclusive).
 - **5 casos sin resultados manuales comunicados:** RA-M02 (pantallas), RA-M15 (reinicio general), RA-M16 (transferencias), RA-M17 (accesibilidad básica) y RA-M18 (errores y recuperación).
 - **Incidencias funcionales abiertas comunicadas:** ninguna. La sospecha inicial en RA-M13 se resolvió mediante aclaración del comportamiento y comprobación posterior.
 - **Aceptación formal global: PENDIENTE.** La matriz principal sigue en `NOT RUN` formal hasta documentar la ficha completa de ejecución, la validación en teléfono real y los resultados requeridos. Las comprobaciones realizadas antes de la integración de las nuevas confirmaciones no acreditan por sí mismas la revisión manual de esos diálogos.
