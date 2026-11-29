@@ -2,9 +2,9 @@
 id: DOC-RA-ACEPTACION-MANUAL-2026
 titulo: Protocolo de aceptación manual de Recipe Assistant
 tipo: gestion
-version: 0.1.0
+version: 0.1.1
 estado: pendiente-de-ejecucion
-ultima_revision: 2026-11-23
+ultima_revision: 2026-11-29
 ---
 
 # Recipe Assistant — protocolo de aceptación manual
@@ -98,3 +98,25 @@ El 29-11-2026 se comunicaron **sin incidencias** los siguientes recorridos adici
 **Observación de usabilidad:** las confirmaciones nativas del navegador resultan poco integradas en la interfaz de preparación. La mejora propuesta sustituye las siete confirmaciones habituales de Recipe Assistant por un diálogo integrado y accesible con opciones de continuar o cancelar. El aviso `beforeunload` sobre observaciones sin exportar sigue siendo un mecanismo nativo del navegador y no puede reemplazarse por el mismo diálogo durante el cierre/abandono de página.
 
 Los recorridos preliminares anteriores **no validan retroactivamente** el nuevo diseño: tras su integración debe reexaminarse la cancelación y confirmación, además del manejo de Escape y foco, antes de la aceptación formal.
+
+## Tercera tanda preliminar — observaciones y exportación (Chrome de escritorio)
+
+**Fecha comunicada:** 29-11-2026. **Entorno:** ordenador con Google Chrome; versión, sistema operativo, ID de receta, URL exacta y capturas no aportados.
+
+| Caso | Resultado comunicado | Situación |
+|---|---|---|
+| RA-M11 · Registro y vista previa | Correcto, sin incidencias | Preliminar satisfactorio |
+| RA-M12 · Copiar y descargar | Correcto, sin incidencias | Preliminar satisfactorio |
+| RA-M13 · Protección de cambios | Aclaración y repetición de la comprobación: Chrome muestra el aviso nativo si hay contenido sin exportar; tras copiar, modificar la observación y pulsar recargar, **vuelve a mostrar la advertencia** | Preliminar satisfactorio; incidencia inicialmente comunicada **descartada tras aclaración** |
+| RA-M14 · Limpiar observación | Correcto, sin incidencias | Preliminar satisfactorio |
+
+La advertencia de salida **no es un diálogo personalizado** y su texto lo determina Chrome. El formulario de notas no conserva automáticamente los datos en el repositorio ni en almacenamiento local; copiar o descargar marca como exportado únicamente el contenido correspondiente a esa operación. La comprobación posterior a una modificación confirma el comportamiento esperado sin acreditar recuperación automática de la nota.
+
+### Balance acumulado al 29-11-2026
+
+- **13/18 casos comprobados preliminarmente sin incidencias declaradas en Chrome de escritorio:** RA-M01 y RA-M03 a RA-M14 (ambos inclusive).
+- **5 casos sin resultados manuales comunicados:** RA-M02 (pantallas), RA-M15 (reinicio general), RA-M16 (transferencias), RA-M17 (accesibilidad básica) y RA-M18 (errores y recuperación).
+- **Incidencias funcionales abiertas comunicadas:** ninguna. La sospecha inicial en RA-M13 se resolvió mediante aclaración del comportamiento y comprobación posterior.
+- **Aceptación formal global: PENDIENTE.** La matriz principal sigue en `NOT RUN` formal hasta documentar la ficha completa de ejecución, la validación en teléfono real y los resultados requeridos. Las comprobaciones realizadas antes de la integración de las nuevas confirmaciones no acreditan por sí mismas la revisión manual de esos diálogos.
+
+No se autoriza una nueva release por este registro; la decisión requiere los criterios de cierre anteriores.
