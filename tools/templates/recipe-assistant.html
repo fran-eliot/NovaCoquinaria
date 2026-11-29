@@ -56,4 +56,15 @@
 <section class="panel" aria-labelledby="techniques-heading"><h2 id="techniques-heading">Técnicas referenciadas</h2><ul id="techniques"></ul></section>
 <section class="panel" id="context" aria-labelledby="context-heading"><h2 id="context-heading">Contexto original y advertencias</h2><p>Texto íntegro de la ficha, incluidos antecedentes y variantes. No todas las formulaciones están probadas.</p><details open><summary>Mostrar u ocultar el contexto completo</summary><div id="context-text"></div></details></section>
 <footer><details><summary>Información técnica</summary><p id="provenance"></p></details></footer>
-</div></main></body></html>
+</div></main>
+<dialog id="assistant-confirm-dialog" class="assistant-confirm-dialog" aria-labelledby="assistant-confirm-title" aria-describedby="assistant-confirm-message">
+<form method="dialog">
+<h2 id="assistant-confirm-title">Confirmar acción</h2>
+<p id="assistant-confirm-message"></p>
+<div class="actions">
+<button id="assistant-confirm-cancel" type="submit" value="cancel" class="secondary">Cancelar</button>
+<button id="assistant-confirm-accept" type="submit" value="confirm">Confirmar</button>
+</div>
+</form>
+</dialog>
+</body></html>
