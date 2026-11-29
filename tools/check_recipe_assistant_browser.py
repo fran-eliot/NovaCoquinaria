@@ -156,6 +156,12 @@ def exercise(site):
                 assert page.locator("#feedback-date").input_value() == ""
                 confirm_modal(page, "#feedback-clear", False)
                 expect(page.locator("#feedback-result")).to_have_value("Resultado observado: bien")
+                page.locator("#feedback-clear").click()
+                expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+                page.keyboard.press("Escape")
+                expect(page.locator("#assistant-confirm-dialog")).to_be_hidden()
+                expect(page.locator("#feedback-result")).to_have_value("Resultado observado: bien")
+                expect(page.locator("#feedback-clear")).to_be_focused()
                 confirm_modal(page, "#feedback-clear", True)
                 expect(page.locator("#feedback-status")).to_have_value("no_confirmada")
                 expect(page.locator("#feedback-date")).to_be_disabled()
