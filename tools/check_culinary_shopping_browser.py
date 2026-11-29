@@ -86,8 +86,13 @@ def exercise(site):
                 expect(page.locator("#send-shopping")).to_be_disabled()
                 expect(page.locator("#shopping-count")).to_have_text(f"0 de {total} ingredientes seleccionados")
                 checks.first.check()
-                page.once("dialog",lambda d:d.accept())
                 page.locator("#send-shopping").click()
+
+                expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+
+                page.locator("#assistant-confirm-accept").click()
+
+                expect(page.locator("#assistant-confirm-dialog")).to_be_hidden()
                 expect(page.locator("#recipe-review")).to_be_visible()
                 expect(page.locator("#review-items fieldset")).to_have_count(1)
                 assert page.locator("#review-items input").nth(2).input_value()==""
@@ -131,8 +136,13 @@ def exercise(site):
                 page.locator("#scaling-target").fill(str(original+1))
                 page.get_by_text("Seleccionar ingredientes para comprar",exact=True).click()
                 page.locator("#shopping-selection input").nth(ingredient["position"]).check()
-                page.once("dialog",lambda d:d.accept())
                 page.locator("#send-shopping").click()
+
+                expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+
+                page.locator("#assistant-confirm-accept").click()
+
+                expect(page.locator("#assistant-confirm-dialog")).to_be_hidden()
                 expect(page.locator("#recipe-review")).to_be_visible()
                 review=page.locator("#review-items fieldset")
                 expect(review).to_have_count(1)
