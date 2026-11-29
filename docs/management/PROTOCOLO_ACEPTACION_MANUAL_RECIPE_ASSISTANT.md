@@ -88,3 +88,13 @@ No se presupone validación culinaria, auditoría WCAG completa ni pruebas exhau
 **Observación UX:** los números de línea corresponden a la procedencia dentro del archivo Markdown de la receta. El registro motiva que esa referencia se mantenga consultable en un bloque desplegable cerrado inicialmente, sin exhibirla continuamente durante la preparación.
 
 Este registro **no equivale a PASS formal**, ni acredita repetición de los casos en móvil, ni altera el estado global `pendiente-de-ejecucion`. Para el cierre formal deberán completarse los metadatos del entorno y registrarse las evidencias requeridas por el protocolo.
+
+## Segunda tanda preliminar — Chrome de escritorio
+
+El 29-11-2026 se comunicaron **sin incidencias** los siguientes recorridos adicionales realizados en ordenador con Google Chrome: RA-M05 (marcado conjunto de ingredientes), RA-M06 (restablecimiento de ingredientes), RA-M08 (completar y siguiente), RA-M09 (restablecimiento de pasos) y RA-M10 (temporizador).
+
+**Balance declarado:** 9 de 18 casos cubiertos preliminarmente en Chrome de escritorio, 0 incidencias funcionales comunicadas. No se ha documentado la versión exacta de Chrome, el sistema operativo, el ID/commit de la receta probada ni capturas; ningún caso se eleva por ello a PASS formal y la aceptación móvil sigue pendiente.
+
+**Observación de usabilidad:** las confirmaciones nativas del navegador resultan poco integradas en la interfaz de preparación. La mejora propuesta sustituye las siete confirmaciones habituales de Recipe Assistant por un diálogo integrado y accesible con opciones de continuar o cancelar. El aviso `beforeunload` sobre observaciones sin exportar sigue siendo un mecanismo nativo del navegador y no puede reemplazarse por el mismo diálogo durante el cierre/abandono de página.
+
+Los recorridos preliminares anteriores **no validan retroactivamente** el nuevo diseño: tras su integración debe reexaminarse la cancelación y confirmación, además del manejo de Escape y foco, antes de la aceptación formal.

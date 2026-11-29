@@ -106,8 +106,13 @@ def exercise(site):
                 expect(page.locator("#assistant")).to_be_visible()
 
                 # Selección directa desde Assistant; se vuelve a verificar con el catálogo.
-                page.once("dialog",lambda d:d.accept())
                 page.locator("#plan-recipe").click()
+
+                expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+
+                page.locator("#assistant-confirm-accept").click()
+
+                expect(page.locator("#assistant-confirm-dialog")).to_be_hidden()
                 expect(page.locator("#entry-source")).to_contain_text("Receta seleccionada")
                 page.locator("#recipe-clear").click()
                 expect(page.locator("#entry-source")).to_contain_text("Plato libre")

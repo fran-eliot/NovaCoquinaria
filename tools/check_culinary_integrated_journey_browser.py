@@ -83,8 +83,10 @@ def exercise(site):
                     expect(checks.first).to_be_visible()
                     checks.first.check()
                     assert document(page,SHOPPING) is None and document(page,PANTRY) is None
-                    page.once("dialog",lambda dialog:dialog.accept())
                     page.locator("#send-shopping").click()
+                    expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+                    expect(page.locator("#assistant-confirm-title")).to_have_text("Abrir compras")
+                    page.locator("#assistant-confirm-accept").click()
                     expect(page).to_have_url(base+"culinary-shopping.html")
                     expect(page.locator("#recipe-review")).to_be_visible()
                     assert document(page,SHOPPING) is None and document(page,PANTRY) is None

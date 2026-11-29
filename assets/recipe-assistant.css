@@ -46,3 +46,13 @@
 #ingredient-filter-empty[hidden]{display:none}
 
 #reset-steps{margin:.2rem 0 .8rem}
+
+
+/* Confirmaciones accesibles y coherentes en móvil y escritorio. */
+.assistant-confirm-dialog{width:min(29rem,calc(100vw - 2rem));max-width:calc(100vw - 2rem);box-sizing:border-box;border:1px solid var(--line);border-radius:.85rem;padding:1.25rem;background:var(--card);color:inherit;box-shadow:0 12px 40px rgb(0 0 0 / .22)}
+.assistant-confirm-dialog::backdrop{background:rgb(0 0 0 / .55)}
+.assistant-confirm-dialog h2{font-size:1.25rem;margin:0 0 .65rem}
+.assistant-confirm-dialog p{line-height:1.5;margin:0 0 1.25rem}
+.assistant-confirm-dialog .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.6rem}
+.assistant-confirm-dialog button{min-height:2.5rem}
+.assistant-confirm-dialog button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

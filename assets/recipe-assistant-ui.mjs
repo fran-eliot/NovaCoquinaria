@@ -1,3 +1,4 @@
+import {confirmAssistant} from "./recipe-assistant-confirm.mjs";
 import {storeSelection} from "./culinary-planner-recipe-transfer.mjs";
 import {createCookingSession, createManualTimer} from "./recipe-assistant-session.mjs";
 import {mountPreparationFeedback} from "./recipe-assistant-feedback.mjs";
@@ -90,8 +91,8 @@ function line(l){return "Fuente: líneas "+l.start_line+"–"+l.end_line;}
 function renderRecipe(r) {
   const session=createCookingSession(r), timer=createManualTimer();
   $("recipe-title").textContent=r.title;
-  $("plan-recipe").addEventListener("click",()=>{
-    if(!confirm("¿Abrir el planificador? Se perderá el progreso de preparación de esta página."))return;
+  $("plan-recipe").addEventListener("click",async()=>{
+    if(!await confirmAssistant("Se perderá el progreso temporal de preparación al abrir el planificador.",{title:"Abrir el planificador",accept:"Abrir planificador"}))return;
     try{storeSelection(()=>window.sessionStorage,r.id);location.assign("culinary-planner.html");}
     catch(error){$("load-status").textContent=error.message;}
   });
@@ -214,12 +215,12 @@ function renderRecipe(r) {
     refreshShoppingSelection();
   });
   refreshShoppingSelection();
-  $("send-shopping").addEventListener("click",()=>{
+  $("send-shopping").addEventListener("click",async()=>{
     try{
       const desired=originalServings===null?null:$("scaling-target").valueAsNumber;
       const selection=createRecipeSelection(r,shoppingChecks.filter(x=>x.check.checked).map(x=>x.position),
         {targetServings:desired});
-      if(!confirm("¿Abrir compras? Se perderá el progreso de preparación de esta página."))return;
+      if(!await confirmAssistant("Se perderá el progreso temporal de preparación al abrir compras.",{title:"Abrir compras",accept:"Abrir compras"}))return;
       putRecipeSelection(()=>window.sessionStorage,selection);location.assign("culinary-shopping.html");
     }catch(e){$("shopping-status").textContent=e.message;}
   });
@@ -237,19 +238,19 @@ function renderRecipe(r) {
     $("ingredient-filter-empty").hidden=!onlyPending || ingredientRows.length===0 || visibleGroups.size>0;
   }
   $("ingredient-only-pending").addEventListener("change",refreshIngredientFilter);
-  $("mark-all-ingredients").addEventListener("click",()=>{
+  $("mark-all-ingredients").addEventListener("click",async()=>{
     const state=session.snapshot();
     if(state.ingredientCount===0 || state.prepared.length===state.ingredientCount)return;
-    if(!confirm("¿Marcar todos los ingredientes como preparados? Puedes desmarcarlos individualmente."))return;
+    if(!await confirmAssistant("Todos los ingredientes quedarán marcados en esta sesión. Podrás desmarcarlos individualmente.",{title:"Marcar todos los ingredientes",accept:"Marcar todos"}))return;
     session.markAllIngredients();
     for(const input of inputs)input.checked=true;
     refreshIngredientFilter();
     progress();
     $("reset-ingredients").focus();
   });
-  $("reset-ingredients").addEventListener("click",()=>{
+  $("reset-ingredients").addEventListener("click",async()=>{
     if(!session.snapshot().prepared.length)return;
-    if(!confirm("¿Restablecer las marcas de ingredientes? Los pasos y el temporizador se conservarán."))return;
+    if(!await confirmAssistant("Se borrarán únicamente las marcas de ingredientes. Los pasos y el temporizador se conservarán.",{title:"Restablecer ingredientes",accept:"Restablecer marcas"}))return;
     session.resetIngredients();
     for(const input of inputs)input.checked=false;
     refreshIngredientFilter();
@@ -322,9 +323,9 @@ function renderRecipe(r) {
     $("complete-next-step").disabled=s.completed.includes(s.current);
   }
   $("step-done").addEventListener("change",()=>{session.markStep(session.snapshot().current,$("step-done").checked);progress();});
-  $("reset-steps").addEventListener("click",()=>{
+  $("reset-steps").addEventListener("click",async()=>{
     if(!session.snapshot().completed.length)return;
-    if(!confirm("¿Restablecer las marcas de pasos? Los ingredientes, el paso seleccionado y el temporizador se conservarán."))return;
+    if(!await confirmAssistant("Se borrarán únicamente las marcas de pasos. Los ingredientes, el paso seleccionado y el temporizador se conservarán.",{title:"Restablecer pasos",accept:"Restablecer marcas"}))return;
     session.resetSteps();
     progress();
     $("step-title").focus();
@@ -350,8 +351,8 @@ function renderRecipe(r) {
   $("timer-form").addEventListener("submit",e=>{e.preventDefault();try{timer.start($("minutes").valueAsNumber,$("seconds").valueAsNumber);refreshTimer();}catch{ $("timer-status").textContent="Introduce una duración válida de al menos un segundo."; }});
   for(const [id,method] of [["pause-timer","pause"],["resume-timer","resume"],["cancel-timer","cancel"]])
     $(id).addEventListener("click",()=>{timer[method]();refreshTimer();});
-  $("reset-session").addEventListener("click",()=>{
-    if(!confirm("¿Reiniciar ingredientes, pasos y temporizador?"))return;
+  $("reset-session").addEventListener("click",async()=>{
+    if(!await confirmAssistant("Se perderán las marcas de ingredientes y pasos, y se cancelará el temporizador. Las notas de observación son independientes.",{title:"Reiniciar preparación",accept:"Reiniciar todo"}))return;
     session.reset();timer.cancel();inputs.forEach(i=>i.checked=false);$("ingredient-only-pending").checked=false;refreshIngredientFilter();progress();refreshTimer();
   });
   progress();refreshTimer();setInterval(refreshTimer,250);
