@@ -1,3 +1,4 @@
+import {confirmAssistant} from "./recipe-assistant-confirm.mjs";
 /* Nota de preparación local y exportable; no modifica la ficha ni conserva datos. */
 const trim = value => typeof value === "string" ? value.trim() : "";
 const quoted = value => (trim(value) || "No documentado").split(/\r?\n/).map(line => "> " + line.replace(/\r/g, "")).join("\n");
@@ -197,11 +198,11 @@ export function mountPreparationFeedback(recipe, host = document.getElementById(
   clear.type = "button";
   clear.id = "feedback-clear";
   clear.textContent = "Limpiar nota";
-  clear.addEventListener("click", () => {
+  clear.addEventListener("click", async () => {
     const hasContent = Object.entries(fields).some(([key, control]) =>
       key !== "status" && typeof control.value === "string" && control.value.trim()) ||
       fields.status.value !== "no_confirmada";
-    if (hasContent && !window.confirm("¿Descartar la nota actual? Los cambios no se guardan.")) return;
+    if (hasContent && !await confirmAssistant("Se descartará el contenido de la nota sin exportarlo.", {title:"Descartar observación",accept:"Descartar nota"})) return;
     for (const [key, control] of Object.entries(fields))
       control.value = key === "status" ? "no_confirmada" : "";
     fields.date.disabled = true;
