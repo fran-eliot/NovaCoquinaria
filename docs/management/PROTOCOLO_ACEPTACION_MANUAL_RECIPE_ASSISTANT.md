@@ -73,3 +73,18 @@ La decisión de aceptación manual es **PENDIENTE** hasta registrar una ejecuci�
 - Confirmación separada de la release vigente y autorización explícita del propietario para etiquetar/publicar otra versión.
 
 No se presupone validación culinaria, auditoría WCAG completa ni pruebas exhaustivas de compatibilidad multiplataforma.
+
+## Registro preliminar comunicado — 29-11-2026
+
+**Entorno comunicado:** ordenador, navegador Google Chrome. Sistema operativo y versión exacta del navegador no aportados; URL, ID de receta, commit observado y capturas no documentados. Estos datos no se presuponen.
+
+| Caso | Resultado preliminar comunicado | Estado formal |
+|---|---|---|
+| RA-M01 · Apertura y procedencia | Comprobación realizada sin incidencias declaradas | NOT RUN — pendiente de ficha de ejecución completa |
+| RA-M03 · Navegación | Comprobación realizada sin incidencias declaradas | NOT RUN — pendiente de ficha de ejecución completa |
+| RA-M04 · Ingredientes | Comprobación realizada sin incidencias declaradas | NOT RUN — pendiente de ficha de ejecución completa |
+| RA-M07 · Pasos | Comprobación realizada sin incidencias declaradas; se observó el texto técnico «Fuente: líneas …» bajo los pasos, sin comunicar fallo de navegación | NOT RUN — pendiente de ficha de ejecución completa |
+
+**Observación UX:** los números de línea corresponden a la procedencia dentro del archivo Markdown de la receta. El registro motiva que esa referencia se mantenga consultable en un bloque desplegable cerrado inicialmente, sin exhibirla continuamente durante la preparación.
+
+Este registro **no equivale a PASS formal**, ni acredita repetición de los casos en móvil, ni altera el estado global `pendiente-de-ejecucion`. Para el cierre formal deberán completarse los metadatos del entorno y registrarse las evidencias requeridas por el protocolo.
