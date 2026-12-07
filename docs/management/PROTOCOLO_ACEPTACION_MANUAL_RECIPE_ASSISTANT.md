@@ -2,7 +2,7 @@
 id: DOC-RA-ACEPTACION-MANUAL-2026
 titulo: Protocolo de aceptación manual de Recipe Assistant
 tipo: gestion
-version: 0.1.1
+version: 0.1.2
 estado: pendiente-de-ejecucion
 ultima_revision: 2026-11-29
 ---
@@ -120,3 +120,25 @@ La advertencia de salida **no es un diálogo personalizado** y su texto lo deter
 - **Aceptación formal global: PENDIENTE.** La matriz principal sigue en `NOT RUN` formal hasta documentar la ficha completa de ejecución, la validación en teléfono real y los resultados requeridos. Las comprobaciones realizadas antes de la integración de las nuevas confirmaciones no acreditan por sí mismas la revisión manual de esos diálogos.
 
 No se autoriza una nueva release por este registro; la decisión requiere los criterios de cierre anteriores.
+
+## Cuarta tanda preliminar — cierre de recorrido en Chrome de escritorio (29-11-2026)
+
+El usuario comunica los siguientes resultados tras ejecutar la cuarta tanda en **ordenador con Google Chrome**. Permanecen sin documentar la versión exacta de Chrome, el sistema operativo, la receta/commit observados y las capturas.
+
+| Caso | Resultado comunicado | Estado |
+|---|---|---|
+| RA-M02 · Visualización y adaptación | Correcto, sin incidencias; comprobación en ventana de escritorio redimensionada, **no en teléfono real** | Preliminar satisfactorio |
+| RA-M15 · Reinicio general | Correcto, sin incidencias | Preliminar satisfactorio |
+| RA-M16 · Transferencias a Planner y Shopping | Correcto tras aclaración: el usuario no había localizado inicialmente el desplegable «Seleccionar ingredientes para comprar»; una vez identificado, confirmó que el envío a Shopping funciona | **Preliminar satisfactorio; incidencia descartada tras aclaración** |
+| RA-M17 · Accesibilidad básica | Correcto, sin incidencias; no equivale a auditoría formal de accesibilidad ni a pruebas con lector de pantalla | Preliminar satisfactorio |
+| RA-M18 · Errores y recuperación | Correcto, sin incidencias | Preliminar satisfactorio |
+
+### Estado acumulado revisado y aclaración posterior (07-12-2026)
+
+- **18/18 casos** comunicados como correctos de forma preliminar en Chrome de escritorio: RA-M01–RA-M18. La duda inicial en RA-M16 quedó resuelta al encontrar el desplegable específico para seleccionar ingredientes para Shopping.
+- **0 incidencias funcionales abiertas comunicadas.** La observación de RA-M16 se considera un problema inicial de descubribilidad de la interfaz, no un fallo reproducido de transferencia. La oportunidad de hacer más visible esa sección podrá valorarse en otra revisión de usabilidad, sin alterar este resultado.
+- **0 casos sin resultado comunicado en escritorio**, pero la aceptación formal del entorno sigue pendiente de completar metadatos de ejecución, capturas/evidencias y verificar que las pruebas preliminares cubren la versión exacta candidata.
+- **Sin aceptación en teléfono real**; las pruebas Chromium con viewport simulado y el redimensionamiento de Chrome no la sustituyen.
+- **Estado global: PENDIENTE.** Este registro no autoriza una nueva release.
+
+**Trazabilidad:** los primeros resultados de RA-M16 se comunicaron como incidencia sin detalles; posteriormente, el usuario confirmó explícitamente que la función opera correctamente y que no había visto el desplegable «Seleccionar ingredientes para comprar». Se conserva esta aclaración para no presentar un defecto de código inexistente.
