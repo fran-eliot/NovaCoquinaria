@@ -129,16 +129,16 @@ El usuario comunica los siguientes resultados tras ejecutar la cuarta tanda en *
 |---|---|---|
 | RA-M02 · Visualización y adaptación | Correcto, sin incidencias; comprobación en ventana de escritorio redimensionada, **no en teléfono real** | Preliminar satisfactorio |
 | RA-M15 · Reinicio general | Correcto, sin incidencias | Preliminar satisfactorio |
-| RA-M16 · Transferencias a Planner y Shopping | **Incidencia detectada**; no se ha descrito todavía si afecta a Planner, Shopping, cancelación, confirmación, datos transferidos o navegación | **Incidencia abierta, pendiente de reproducir y caracterizar** |
+| RA-M16 · Transferencias a Planner y Shopping | Correcto tras aclaración: el usuario no había localizado inicialmente el desplegable «Seleccionar ingredientes para comprar»; una vez identificado, confirmó que el envío a Shopping funciona | **Preliminar satisfactorio; incidencia descartada tras aclaración** |
 | RA-M17 · Accesibilidad básica | Correcto, sin incidencias; no equivale a auditoría formal de accesibilidad ni a pruebas con lector de pantalla | Preliminar satisfactorio |
 | RA-M18 · Errores y recuperación | Correcto, sin incidencias | Preliminar satisfactorio |
 
-### Estado acumulado revisado
+### Estado acumulado revisado y aclaración posterior (07-12-2026)
 
-- **17/18 casos** comunicados como correctos de forma preliminar en Chrome de escritorio: RA-M01–RA-M15 y RA-M17–RA-M18; **RA-M16 no superado**.
-- **1 incidencia abierta**: RA-M16. Su causa, severidad y pasos de reproducción están pendientes de concretar con la persona que realizó la prueba. No se atribuye automáticamente al código ni se marca como fallo de Planner o Shopping sin evidencia.
-- **0 casos restantes sin resultado comunicado en escritorio**, pero la aceptación del entorno de escritorio **no se considera cerrada** por RA-M16 y los metadatos/evidencias incompletos.
-- **Sin aceptación en dispositivo móvil real**; las pruebas Chromium con viewport simulado y el redimensionamiento de Chrome no la sustituyen.
-- **Estado global: PENDIENTE.** No autoriza nueva release.
+- **18/18 casos** comunicados como correctos de forma preliminar en Chrome de escritorio: RA-M01–RA-M18. La duda inicial en RA-M16 quedó resuelta al encontrar el desplegable específico para seleccionar ingredientes para Shopping.
+- **0 incidencias funcionales abiertas comunicadas.** La observación de RA-M16 se considera un problema inicial de descubribilidad de la interfaz, no un fallo reproducido de transferencia. La oportunidad de hacer más visible esa sección podrá valorarse en otra revisión de usabilidad, sin alterar este resultado.
+- **0 casos sin resultado comunicado en escritorio**, pero la aceptación formal del entorno sigue pendiente de completar metadatos de ejecución, capturas/evidencias y verificar que las pruebas preliminares cubren la versión exacta candidata.
+- **Sin aceptación en teléfono real**; las pruebas Chromium con viewport simulado y el redimensionamiento de Chrome no la sustituyen.
+- **Estado global: PENDIENTE.** Este registro no autoriza una nueva release.
 
-Una vez aclarada RA-M16, registrar: pantalla y acción realizada, resultado esperado y observado, receta de origen, estado del diálogo de confirmación, destino en Planner o Shopping y pasos para reproducir. Si se confirma un defecto, asociar la corrección y sus regresiones al registro antes de reconsiderar el cierre.
+**Trazabilidad:** los primeros resultados de RA-M16 se comunicaron como incidencia sin detalles; posteriormente, el usuario confirmó explícitamente que la función opera correctamente y que no había visto el desplegable «Seleccionar ingredientes para comprar». Se conserva esta aclaración para no presentar un defecto de código inexistente.
