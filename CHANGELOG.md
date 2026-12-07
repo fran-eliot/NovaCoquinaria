@@ -73,9 +73,33 @@ MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
-### Changed
+> Candidata documental **v1.8.0**. Este apartado recoge cambios integrados después de v1.7.0; **no indica que exista una release publicada ni un tag v1.8.0**. La versión y el commit de publicación deberán ratificarse al cerrar la preparación.
 
-- _(Reservado para cambios posteriores a v1.7.0.)_
+### Added
+
+- Registro local de observaciones de preparación en Recipe Assistant, con estado declarado de elaboración, notas de resultado, diferencias, preferencias y propuestas para probar; vista previa, copia y descarga de Markdown.
+- Navegación guiada mejorada, con selección de pasos, marcado de progreso de ingredientes y elaboración, saltos a pendientes, filtros y operaciones de restablecimiento independientes.
+- Revisión dirigida de calidad editorial, suficiencia práctica y señales de mejora de recetas, documentada por muestras y sin extrapolar sus conclusiones al corpus completo.
+- Aseguramiento posterior al despliegue mediante comprobaciones HTTP de las aplicaciones públicas y correspondencia del commit cuando el workflow se ejecuta.
+
+### Improved
+
+- Confirmaciones integradas para acciones de Recipe Assistant, con cancelación, foco de teclado y presentación adaptable; la advertencia de salida de notas sin exportar sigue bajo control del navegador.
+- Presentación de referencias Markdown a fichas de ingredientes, acciones diferenciadas de preparación y planificación en las tarjetas del Explorador y legibilidad móvil.
+- Pruebas de navegador Chromium para las aplicaciones culinarias, sus recorridos integrados, estados de sesión y layouts responsive.
+- Revisión editorial selectiva de recetas y documentación de criterios y límites de evidencia culinaria.
+
+### Fixed
+
+- Correcciones de navegación y foco tras reinicios, operaciones de copia asíncrona y visibilidad de controles de progreso.
+- Presentación de ingredientes con enlaces Markdown, conservando la procedencia y la selección independiente para Shopping.
+
+### Limitations
+
+- Las observaciones de preparación se exportan voluntariamente; no se sincronizan ni modifican automáticamente las recetas Markdown canónicas.
+- Marcar pasos, ingredientes o terminar el temporizador no acredita una elaboración real ni garantiza seguridad alimentaria.
+- La aceptación manual dirigida cubre Chrome de escritorio y Chrome en Android, no una auditoría general de accesibilidad o compatibilidad.
+- Los resultados editoriales de muestras no prueban la calidad o suficiencia de las 590 recetas.
 
 ---
 
