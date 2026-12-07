@@ -2,16 +2,16 @@
 id: DOC-RA-ACEPTACION-MANUAL-2026
 titulo: Protocolo de aceptación manual de Recipe Assistant
 tipo: gestion
-version: 0.1.2
+version: 0.1.3
 estado: pendiente-de-ejecucion
-ultima_revision: 2026-11-29
+ultima_revision: 2026-12-07
 ---
 
 # Recipe Assistant — protocolo de aceptación manual
 
 ## Objeto y alcance
 
-Este documento define una comprobación **manual, reproducible y aún no ejecutada** de la interfaz pública de Recipe Assistant, después de la integración de las mejoras de las PR #382–#404. Complementa la [revisión estática y responsive](./REVISION_INTEGRACION_RECIPE_ASSISTANT_2026_11.md) y el recorrido automatizado `tools/check_recipe_assistant_browser.py`. La superación de un CI no rellena automáticamente este protocolo.
+Este documento define comprobaciones **manuales y reproducibles** de la interfaz pública de Recipe Assistant. Los resultados comunicados en escritorio y móvil se registran por tandas más adelante; la matriz principal describe los criterios originales y no sustituye las fichas de ejecución completas. Complementa la [revisión estática y responsive](./REVISION_INTEGRACION_RECIPE_ASSISTANT_2026_11.md) y el recorrido automatizado `tools/check_recipe_assistant_browser.py`. La superación de un CI no rellena automáticamente este protocolo.
 
 **No cocinar para ejecutar las pruebas.** Las casillas, el reloj y las observaciones se pueden probar con datos ficticios expresamente identificados como prueba. No incorporar resultados ficticios al Markdown canónico ni afirmar una preparación real.
 
@@ -142,3 +142,31 @@ El usuario comunica los siguientes resultados tras ejecutar la cuarta tanda en *
 - **Estado global: PENDIENTE.** Este registro no autoriza una nueva release.
 
 **Trazabilidad:** los primeros resultados de RA-M16 se comunicaron como incidencia sin detalles; posteriormente, el usuario confirmó explícitamente que la función opera correctamente y que no había visto el desplegable «Seleccionar ingredientes para comprar». Se conserva esta aclaración para no presentar un defecto de código inexistente.
+
+## Quinta tanda — aceptación móvil comunicada (07-12-2026)
+
+**Origen de evidencia:** declaración directa de resultados de pruebas manuales por la persona que las realizó. **Dispositivo:** teléfono Android real. **Navegador:** Google Chrome en Android. Fecha de comunicación: 07-12-2026. **No se aportaron:** modelo del teléfono, versión de Android/Chrome, URL o commit observado, capturas ni grabaciones. No se suponen.
+
+| Caso | Área comprobada | Resultado comunicado |
+|---|---|---|
+| MOB-01 | Pantalla y legibilidad, vertical/horizontal | Correcto, sin incidencias |
+| MOB-02 | Navegación, pasos y procedencia desplegable | Correcto, sin incidencias |
+| MOB-03 | Confirmaciones integradas; cancelar y confirmar | Correcto, sin incidencias |
+| MOB-04 | Selección y transferencia de ingredientes a Shopping | Correcto, sin incidencias |
+| MOB-05 | Notas de observación, vista previa, copia/descarga y descarte | Correcto, sin incidencias |
+| MOB-06 | Temporizador y reinicio; interacción táctil | Correcto, sin incidencias |
+
+**Resultado de la tanda móvil: 6/6 recorridos comunicados como satisfactorios, sin incidencias declaradas.** Es una comprobación real en Android + Chrome, no una emulación de viewport. No constituye por sí misma una auditoría de accesibilidad, ni prueba otros teléfonos o navegadores.
+
+### Evaluación conjunta de aceptación funcional
+
+| Entorno | Cobertura comunicada | Incidencias funcionales abiertas |
+|---|---|---|
+| Ordenador con Google Chrome | RA-M01–RA-M18: **18/18** preliminarmente satisfactorios | 0 |
+| Teléfono Android con Google Chrome | MOB-01–MOB-06: **6/6** satisfactorios según comunicación | 0 |
+
+**Decisión:** aceptación funcional **preliminar favorable** para los recorridos comunicados en Chrome de escritorio y Chrome de Android. Se ha superado el requisito de realizar una tanda real con teléfono, pero **la aceptación formal documentada permanece pendiente** de completar la ficha de entorno, versión/commit candidato, evidencias asociadas y revisión de posibles limitaciones para publicación. Las pruebas antiguas y las posteriores a cambios de interfaz deben relacionarse con la versión que se pretende publicar.
+
+La dificultad inicial de localización del desplegable de selección para Shopping se documentó en RA-M16, pero quedó aclarada y no es una incidencia funcional abierta. Puede tratarse como oportunidad de mejora de descubribilidad sin bloquear los resultados observados.
+
+**Decisión de release:** no se crea etiqueta, changelog de publicación ni release en esta tanda. Antes de proponerla, confirmar estado actual de `main`, CI y releases publicadas; consolidar evidencias de versión candidata y solicitar autorización explícita.
