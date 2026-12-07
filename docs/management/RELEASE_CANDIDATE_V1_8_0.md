@@ -50,3 +50,29 @@ NovaCoquinaria amplía la utilidad práctica del conocimiento culinario con una 
 ## Trabajo posterior
 
 Conservar la separación entre la preparación del producto y la evidencia culinaria. Las futuras mejoras deben partir de utilidad observada o deuda editorial justificada, evitando multiplicar controles sin valor probado.
+
+## Verificación posterior a la fusión de #414 — 07-12-2026
+
+**Corte actual de integración:** `ac43c8c2724211613c43df9ac001eef5dc149035` (merge de [#414](https://github.com/fran-eliot/NovaCoquinaria/pull/414)). La comparación `ac43c8c2...main` confirmó `identical`, con **0 commits por delante y 0 por detrás** en el momento de la consulta. Este corte sustituye al SHA de #412 como referencia de preparación, sin convertirlo en una etiqueta publicada.
+
+**Checks de la PR #414:** los tres workflows **Knowledge integrity**, **Knowledge audit** y **Culinary Explorer site** finalizaron en `success` sobre el commit de su rama `3d5050226088d22ed18ffd4656c78e3cac026e38`. No se recuperaron ejecuciones asociadas directamente al SHA de merge; el éxito de PR no demuestra por sí solo la finalización de la verificación posdespliegue.
+
+**Evolución desde la última versión documentada:** `v1.7.0...main` arroja **399 commits por delante y 0 por detrás** en este corte; la referencia `v1.7.0` existe sobre `86e778e8cd9ee8a46fa34fdebc1b8bdb336e114f`.
+
+**Versión candidata:** la referencia exacta `v1.8.0` devuelve `404 Not Found` al intentar comparar con `main`, de modo que **no existe como ref resoluble en la consulta realizada**. Esto no sustituye la revisión completa de GitHub Releases y Tags ni descarta denominaciones/versiones diferentes que puedan haberse publicado.
+
+**Bloqueo de verificación pública:** la consulta a GitHub Releases, al listado de Tags y al manifiesto HTTP público del asistente no estuvo disponible desde el entorno de verificación. Por tanto, **no puede certificarse todavía** cuál es la release más reciente del sitio ni que el despliegue actual corresponda exactamente a `ac43c8c2`. Se mantiene pendiente comprobar el resultado del workflow `Culinary Post-Deploy HTTP Assurance` correspondiente al SHA final.
+
+### Estado actualizado de las puertas
+
+| Puerta | Resultado |
+|---|---|
+| PR documental #414 fusionada y CI en verde | **Confirmado** |
+| `main` sin diferencias respecto de merge #414 | **Confirmado al corte** |
+| Tag `v1.7.0` existente | **Confirmado** |
+| Ref `v1.8.0` no existente al corte | **Confirmado** |
+| Historial exhaustivo de GitHub Releases y Tags | **Pendiente** |
+| Despliegue público y post-deploy HTTP del SHA final | **Pendiente** |
+| Autorización para etiquetar/publicar | **No autorizada** |
+
+**Dictamen:** continuar en **candidata condicional / NO PUBLICAR**. Resolver las dos verificaciones externas pendientes y someter después la release a aprobación. No crear un tag basándose solo en los checks de la PR.
