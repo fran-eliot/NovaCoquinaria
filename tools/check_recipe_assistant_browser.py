@@ -542,6 +542,20 @@ def exercise(site):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.get_by_text("Seleccionar ingredientes para comprar", exact=True).click()
                 expect(shopping).to_be_visible()
+                source_link = page.locator("#shopping-selection .shopping-ingredient-entry").nth(position).locator("a.ingredient-source-link").first
+                expect(source_link).to_be_visible()
+                expect(source_link).to_contain_text("Ver ficha de " + linked_name)
+                assert source_link.get_attribute("target") == "_blank"
+                assert source_link.get_attribute("href") == expected_href
+                cooking_link = page.locator("#ingredients .cooking-ingredient-entry").nth(position).locator("a.ingredient-source-link").first
+                expect(cooking_link).to_be_visible()
+                assert cooking_link.get_attribute("href") == expected_href
+                cooking_checkbox = page.locator("#ingredients .cooking-ingredient-entry").nth(position).locator("input")
+                cooking_checkbox.check()
+                page.locator("#ingredient-only-pending").check()
+                expect(cooking_link).to_be_hidden()
+                page.locator("#ingredient-only-pending").uncheck()
+                expect(cooking_link).to_be_visible()
                 shopping.locator("input").check()
                 expect(shopping.locator("input")).to_be_checked()
                 report["linked_ingredient_sample"] = linked_id
