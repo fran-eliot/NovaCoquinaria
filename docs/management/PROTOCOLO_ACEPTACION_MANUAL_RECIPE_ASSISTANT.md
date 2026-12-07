@@ -2,7 +2,7 @@
 id: DOC-RA-ACEPTACION-MANUAL-2026
 titulo: Protocolo de aceptación manual de Recipe Assistant
 tipo: gestion
-version: 0.1.3
+version: 0.1.4
 estado: pendiente-de-ejecucion
 ultima_revision: 2026-12-07
 ---
@@ -180,3 +180,13 @@ Se ha aportado una captura real de Chrome en Android, obtenida durante la selecc
 **Corrección propuesta:** presentar el texto de los ingredientes sin la sintaxis Markdown cruda, con referencias a fichas de despensa legibles y separadas de los controles de selección; conservar intactos los datos originales de procedencia y transferencia. Añadir una regresión de Chromium con un ingrediente que contenga referencias a despensa.
 
 **Pendiente de cierre:** CI de la corrección y comprobación visual posterior en Chrome de Android. No se altera el resultado funcional previamente declarado sobre la transferencia a Shopping.
+
+## Cierre dirigido de comprobaciones visuales — 07-12-2026
+
+Tras la fusión de [#411](https://github.com/fran-eliot/NovaCoquinaria/pull/411) y [#412](https://github.com/fran-eliot/NovaCoquinaria/pull/412), se ha comunicado una nueva verificación visual con resultado satisfactorio en **ambos puntos**: (1) separación y legibilidad de «Preparar receta» y «Planificar receta» en las tarjetas del Explorador y (2) enlaces visibles y funcionales hacia las fichas de ingredientes desde Recipe Assistant. Los tres workflows de la PR #412 terminaron satisfactoriamente.
+
+**Estado de la incidencia visual Android:** corregida y cerrada según la comprobación comunicada. No quedan incidencias funcionales o visuales abiertas entre las verificaciones descritas.
+
+**Decisión de aceptación funcional dirigida: FAVORABLE.** Se consideran cerradas las tandas de escenarios comunicados (18/18 escritorio, 6/6 Android y 2/2 verificaciones visuales finales). Esta conclusión es limitada a las comprobaciones realizadas; no transforma sus resultados en una aceptación técnica universal, auditoría de accesibilidad completa o prueba culinaria real. Las fichas de entorno, versiones exactas y capturas no aportadas siguen indicadas como límites de trazabilidad.
+
+La evaluación separada de preparación para publicación queda documentada en [Evaluación de release posterior a la aceptación](./EVALUACION_RELEASE_POST_ACEPTACION_RECIPE_ASSISTANT.md). La aceptación dirigida favorable **no autoriza una release**.
