@@ -510,6 +510,39 @@ def exercise(site):
                 expect(page.locator("#scaling-status")).to_contain_text("Raciones originales")
                 expect(page.locator("#ingredients .scaled-ingredient-hint:visible")).to_have_count(0)
                 report["scaling_sample"] = scale_id
+                # Proyección con referencias Markdown reales a fichas de despensa.
+                linked_candidate = None
+                for candidate_id in sorted(manifest["recipes"]):
+                    filename = hashlib.sha256(candidate_id.encode("utf-8")).hexdigest() + ".json"
+                    candidate = json.loads((site / "recipe_assistant" / filename).read_bytes())
+                    for ingredient in candidate["ingredients"]:
+                        matches = re.findall(
+                            r"\[([^\]\n]+)\]\(\.\./(11_Despensa/[^)\n]+\.md)\)",
+                            ingredient["raw"])
+                        if matches:
+                            linked_candidate = (candidate_id, ingredient, matches[0])
+                            break
+                    if linked_candidate:
+                        break
+                assert linked_candidate is not None, "No hay ingredientes con referencias a despensa"
+                linked_id, linked_ingredient, (linked_name, linked_path) = linked_candidate
+                page.goto(url(linked_id))
+                expect(page.locator("#assistant")).to_be_visible(timeout=15000)
+                position = linked_ingredient["position"]
+                shopping = page.locator("#shopping-selection label").nth(position)
+                original = linked_ingredient["raw"]
+                assert "../11_Despensa/" in original
+                assert "../11_Despensa/" not in shopping.inner_text()
+                assert "[" + linked_name + "](" not in shopping.inner_text()
+                expect(shopping).to_contain_text(linked_name)
+                links = page.locator("#shopping-selection a.ingredient-source-link")
+                assert links.count() > 0
+                expected_href = linked_path.removesuffix(".md") + ".html"
+                assert any(expected_href in link.get_attribute("href") for link in links.all())
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                shopping.locator("input").check()
+                expect(shopping.locator("input")).to_be_checked()
+                report["linked_ingredient_sample"] = linked_id
                 page.get_by_role("link", name="Volver al explorador").click()
                 expect(page.locator("#title")).to_be_enabled(timeout=15000)
                 for invalid in [url("REC-inexistente"), url("REC-0017", "0"*40)]:
