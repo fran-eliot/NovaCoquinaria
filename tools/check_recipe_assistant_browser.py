@@ -540,6 +540,8 @@ def exercise(site):
                 expected_href = linked_path.removesuffix(".md") + ".html"
                 assert any(expected_href in link.get_attribute("href") for link in links.all())
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.get_by_text("Seleccionar ingredientes para comprar", exact=True).click()
+                expect(shopping).to_be_visible()
                 shopping.locator("input").check()
                 expect(shopping.locator("input")).to_be_checked()
                 report["linked_ingredient_sample"] = linked_id
