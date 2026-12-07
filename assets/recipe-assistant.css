@@ -56,3 +56,7 @@
 .assistant-confirm-dialog .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.6rem}
 .assistant-confirm-dialog button{min-height:2.5rem}
 .assistant-confirm-dialog button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Las fichas de despensa se consultan aparte de las casillas de ingredientes. */
+.ingredient-source-link{display:block;width:fit-content;max-width:100%;margin:-.2rem 0 .7rem 2rem;font-size:.88rem;overflow-wrap:anywhere}
+.ingredient-source-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
