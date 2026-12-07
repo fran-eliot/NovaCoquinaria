@@ -170,3 +170,13 @@ El usuario comunica los siguientes resultados tras ejecutar la cuarta tanda en *
 La dificultad inicial de localización del desplegable de selección para Shopping se documentó en RA-M16, pero quedó aclarada y no es una incidencia funcional abierta. Puede tratarse como oportunidad de mejora de descubribilidad sin bloquear los resultados observados.
 
 **Decisión de release:** no se crea etiqueta, changelog de publicación ni release en esta tanda. Antes de proponerla, confirmar estado actual de `main`, CI y releases publicadas; consolidar evidencias de versión candidata y solicitar autorización explícita.
+
+## Observación visual posterior a la aceptación móvil (07-12-2026)
+
+Se ha aportado una captura real de Chrome en Android, obtenida durante la selección de ingredientes para Shopping. La captura muestra, junto a casillas válidas, referencias de despensa en sintaxis Markdown literal; por ejemplo, `[ternera](../11_Despensa/03_Carnes/ternera.md)`, así como referencias análogas a cebolla y pimiento.
+
+**Clasificación:** defecto de presentación / legibilidad en la selección de ingredientes para Shopping; no se ha comunicado una pérdida de datos ni un fallo de la transferencia. La captura modifica la evaluación visual de **MOB-04**: su recorrido funcional se mantiene comunicado como correcto, pero existe una incidencia de presentación conocida que debe corregirse y comprobarse nuevamente en móvil. El resultado MOB-01 sobre legibilidad general también debe reevaluarse en este componente concreto. No declarar aceptación visual completa de esa zona antes de la nueva comprobación.
+
+**Corrección propuesta:** presentar el texto de los ingredientes sin la sintaxis Markdown cruda, con referencias a fichas de despensa legibles y separadas de los controles de selección; conservar intactos los datos originales de procedencia y transferencia. Añadir una regresión de Chromium con un ingrediente que contenga referencias a despensa.
+
+**Pendiente de cierre:** CI de la corrección y comprobación visual posterior en Chrome de Android. No se altera el resultado funcional previamente declarado sobre la transferencia a Shopping.
