@@ -173,7 +173,7 @@ La dificultad inicial de localización del desplegable de selección para Shoppi
 
 ## Observación visual posterior a la aceptación móvil (07-12-2026)
 
-Se ha aportado una captura real de Chrome en Android, obtenida durante la selección de ingredientes para Shopping. La captura muestra, junto a casillas válidas, referencias de despensa en sintaxis Markdown literal; por ejemplo, `[ternera](../11_Despensa/03_Carnes/ternera.md)`, así como referencias análogas a cebolla y pimiento.
+Se ha aportado una captura real de Chrome en Android, obtenida durante la selección de ingredientes para Shopping. La captura muestra, junto a casillas válidas, referencias de despensa en sintaxis Markdown literal; por ejemplo, la etiqueta `ternera` y una ruta Markdown literal que apuntaba a `11_Despensa/03_Carnes/ternera.md`, así como referencias análogas a cebolla y pimiento.
 
 **Clasificación:** defecto de presentación / legibilidad en la selección de ingredientes para Shopping; no se ha comunicado una pérdida de datos ni un fallo de la transferencia. La captura modifica la evaluación visual de **MOB-04**: su recorrido funcional se mantiene comunicado como correcto, pero existe una incidencia de presentación conocida que debe corregirse y comprobarse nuevamente en móvil. El resultado MOB-01 sobre legibilidad general también debe reevaluarse en este componente concreto. No declarar aceptación visual completa de esa zona antes de la nueva comprobación.
 
