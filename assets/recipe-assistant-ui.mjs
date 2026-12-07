@@ -24,15 +24,15 @@ function node(tag,text,cls) {
   return el;
 }
 function link(label,href) {const a=node("a",label);a.setAttribute("href",href);return a;}
-// Los enlaces de despensa son referencias editoriales, no parte del nombre visible.
+// Referencias Markdown a fichas de despensa, separadas de las casillas de selección.
 function appendPantryLinks(container, raw) {
-  const pattern=/\\[([^\\]\\n]+)\\]\\(\\.\\.\\/(11_Despensa\\/[^)\\n]+\\.md)\\)/g;
+  const pattern=/\[([^\]\n]+)\]\(\.\.\/(11_Despensa\/[^)\n]+\.md)\)/g;
   for(const match of String(raw).matchAll(pattern)){
     const path=match[2];
     const parts=path.split("/");
     if(parts.length<3 || parts.some(p=>!p || p==="." || p===".." ||
-      /[\\\\:#?\\u0000-\\u001f\\u007f]/u.test(p)))continue;
-    const href=parts.map(encodeURIComponent).join("/").replace(/\\.md$/,".html");
+      /[\\:#?\u0000-\u001f\u007f]/u.test(p)))continue;
+    const href=parts.map(encodeURIComponent).join("/").replace(/\.md$/,".html");
     const a=link("Consultar ficha: "+match[1],href);
     a.className="ingredient-source-link";
     a.target="_blank";
