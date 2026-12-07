@@ -72,8 +72,10 @@ function card({recipe,matches}) {
   const cook = element("a","Preparar receta","prepare-link");
   // Un enlace corto debe abrir la aplicación actual y no una página antigua en caché.
   cook.href = "recipe-assistant.html?" + params.toString();
-  article.append(cook);
-  const plan=element("button","Planificar receta","secondary");
+  const actions=element("div",undefined,"recipe-card-actions");
+  cook.classList.add("recipe-card-action");
+  actions.append(cook);
+  const plan=element("button","Planificar receta","secondary recipe-card-action");
   plan.type="button";
   plan.addEventListener("click",()=>{
     try{
@@ -82,7 +84,8 @@ function card({recipe,matches}) {
       window.location.assign("culinary-planner.html");
     }catch(error){$("status").textContent=error.message;}
   });
-  article.append(plan);
+  actions.append(plan);
+  article.append(actions);
   if (matches.length) {
     const details = element("details");
     details.append(element("summary","Ver menciones coincidentes"));
