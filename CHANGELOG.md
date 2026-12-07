@@ -73,7 +73,13 @@ MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
-> Candidata documental **v1.8.0**. Este apartado recoge cambios integrados después de v1.7.0; **no indica que exista una release publicada ni un tag v1.8.0**. La versión y el commit de publicación deberán ratificarse al cerrar la preparación.
+### Changed
+
+- _(Reservado para cambios posteriores a v1.8.0.)_
+
+---
+
+## [1.8.0] - 2026-12-07
 
 ### Added
 
