@@ -2,9 +2,9 @@
 id: DOC-0013
 titulo: Releases
 tipo: gestion
-version: 2.3
+version: 2.4
 estado: estable
-ultima_revision: 2026-11-22
+ultima_revision: 2026-12-07
 ---
 
 # Releases
@@ -81,6 +81,7 @@ Cada Release consolida una nueva capacidad antes de incorporar la siguiente.
 | v1.5.0 | ✅ | Marco de especificaciones |
 | v1.6.0 | ✅ | Culinary Knowledge & Retrieval |
 | v1.7.0 | ✅ | Culinary Applications & Workflows |
+| v1.8.0 | ✅ | Culinary Quality & Recipe Assistant |
 
 ---
 
@@ -312,6 +313,32 @@ NovaCoquinaria pasa de facilitar recuperación programática de conocimiento a o
 ### Preparó la siguiente etapa
 
 [Culinary Knowledge Quality Baseline](./REVISION_ESTRATEGICA_POST_ACEPTACION_PUBLICA.md): medir y contrastar calidad, trazabilidad y utilidad editorial antes de seleccionar otra gran capacidad.
+
+---
+
+## v1.8.0 · Culinary Quality & Recipe Assistant
+
+### Propósito
+
+Profundizar en la utilidad de las aplicaciones culinarias y la calidad editorial del conocimiento, especialmente durante la preparación guiada de recetas.
+
+### Capacidades incorporadas
+
+- Recipe Assistant con seguimiento de progreso, navegación y marcado de pasos e ingredientes, filtros y operaciones de restablecimiento.
+- Observaciones culinarias locales exportables en Markdown, con vista previa y protección de cambios pendientes de exportar.
+- Mejoras de navegación, confirmaciones, accesibilidad dirigida y presentación adaptable; acciones claras en el Explorador y enlaces legibles a fichas de ingredientes.
+- Revisión editorial selectiva orientada a suficiencia práctica, calidad de indicaciones culinarias y señales de mejora.
+- Ampliación de recorridos de prueba Chromium y controles de verificación del sitio publicado.
+
+### Impacto y límites
+
+Las cinco aplicaciones resultan más útiles en recorridos reales de consulta, planificación y preparación. Las observaciones no modifican automáticamente el conocimiento canónico, que sigue en Markdown; el progreso de uso no demuestra cocina efectiva. Las revisiones editoriales de muestras no certifican la calidad íntegra del recetario. La aceptación dirigida en escritorio y Android no constituye una auditoría global de accesibilidad.
+
+### Estado y publicación
+
+**Publicada el 2026-12-07 (confirmación del propietario):** [v1.8.0](https://github.com/fran-eliot/NovaCoquinaria/releases/tag/v1.8.0).
+
+La etiqueta `v1.8.0` se verificó en el repositorio sobre el commit `01a6c81ef0dfbc4eb447615486dab0a98f0e7b55`, coincidente con `main` en la comprobación realizada. La sincronización documental posterior no altera esa etiqueta.
 
 ---
 

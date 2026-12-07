@@ -2,12 +2,25 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.4.0
+version: 3.5.0
 estado: estable
 ultima_revision: 2026-12-07
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — Publicación v1.8.0 (07-12-2026)
+
+**Este corte prevalece sobre la evaluación de candidata y los registros históricos siguientes.** El propietario confirma la publicación de [v1.8.0 — Culinary Quality & Recipe Assistant](https://github.com/fran-eliot/NovaCoquinaria/releases/tag/v1.8.0). La etiqueta existe y apunta a `01a6c81ef0dfbc4eb447615486dab0a98f0e7b55`, coincidente con `main` en la comprobación realizada.
+
+- **Capacidad consolidada:** Recipe Assistant con preparación guiada, progreso y notas exportables; mejoras de interfaz, navegación, calidad editorial dirigida y regresiones automatizadas.
+- **Aceptación dirigida:** 18/18 casos de escritorio, 6/6 recorridos en Android y dos verificaciones visuales finales comunicadas como satisfactorias. Sin incidencia abierta al cierre; no equivale a certificación culinaria ni auditoría integral de accesibilidad.
+- **Versión de referencia:** `v1.8.0`. La actualización documental posterior a la publicación no cambia el tag.
+- **Continuidad:** priorizar valoración real de utilidad, calidad editorial y deuda semántica antes de ampliar funcionalidades. Conservar Markdown como fuente de verdad y evitar inferir preparación real a partir de controles de la aplicación.
+- **Método:** ramas temáticas y pull requests revisadas y fusionadas por el propietario; etiquetas y GitHub Releases publicadas por el propietario.
+
+---
+
 
 ## Estado vigente — Aceptación dirigida y evaluación de release (07-12-2026)
 
@@ -17,7 +30,6 @@ ultima_revision: 2026-12-07
 - **Alcance de evidencia:** comprobaciones manuales comunicadas, no auditoría general de accesibilidad ni certificación de todas las recetas. Faltan versiones exactas de dispositivos/navegadores, capturas y correspondencia documental completa con el SHA publicado.
 - **Cambios posteriores a v1.7.0:** la comparación `v1.7.0...main` devuelve 391 commits y 172 archivos cambiados al corte (125 bajo módulos culinarios; no todos son recetas nuevas). Las capacidades de feedback, progreso, UX, calidad editorial y verificación justifican **estudiar una nueva versión menor**.
 - **Release:** `v1.7.0` es la última publicación respaldada por la documentación de gestión y el tag disponible, pero no se ha podido enumerar exhaustivamente GitHub Releases. La propuesta **v1.8.0** es condicional, no está reservada ni aprobada; verificar versiones reales, despliegue público del commit candidato, CI y notas de release antes de solicitar publicación. [Evaluación de preparación](./EVALUACION_RELEASE_POST_ACEPTACION_RECIPE_ASSISTANT.md).
-- **Preparación editorial de release:** el [borrador de notas y puertas de publicación de v1.8.0](./RELEASE_CANDIDATE_V1_8_0.md) acompaña el registro `Unreleased` del CHANGELOG. No constituye una versión publicada, y las puertas de disponibilidad del tag, SHA final, despliegue HTTP y autorización permanecen pendientes.
 - **Método:** ramas temáticas y pull requests; el propietario revisa, fusiona y elimina ramas. No fusionar, etiquetar ni publicar automáticamente.
 
 ---
