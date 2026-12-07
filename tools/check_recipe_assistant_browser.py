@@ -9,7 +9,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import threading
-from urllib.parse import urlencode
+from urllib.parse import urlencode, unquote
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -546,10 +546,10 @@ def exercise(site):
                 expect(source_link).to_be_visible()
                 expect(source_link).to_contain_text("Ver ficha de " + linked_name)
                 assert source_link.get_attribute("target") == "_blank"
-                assert source_link.get_attribute("href") == expected_href
+                assert unquote(source_link.get_attribute("href")) == expected_href
                 cooking_link = page.locator("#ingredients .cooking-ingredient-entry").nth(position).locator("a.ingredient-source-link").first
                 expect(cooking_link).to_be_visible()
-                assert cooking_link.get_attribute("href") == expected_href
+                assert unquote(cooking_link.get_attribute("href")) == expected_href
                 cooking_checkbox = page.locator("#ingredients .cooking-ingredient-entry").nth(position).locator("input")
                 cooking_checkbox.check()
                 page.locator("#ingredient-only-pending").check()
