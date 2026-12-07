@@ -58,5 +58,8 @@
 .assistant-confirm-dialog button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Las fichas de despensa se consultan aparte de las casillas de ingredientes. */
-.ingredient-source-link{display:block;width:fit-content;max-width:100%;margin:-.2rem 0 .7rem 2rem;font-size:.88rem;overflow-wrap:anywhere}
+.ingredient-source-link{display:inline-flex;align-items:center;width:fit-content;max-width:calc(100% - 2rem);margin:0 0 .8rem 2rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);font-size:.88rem;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.ingredient-source-link:hover{border-color:var(--accent)}
+.shopping-ingredient-entry,.cooking-ingredient-entry{min-width:0}
+.shopping-ingredient-entry[hidden],.cooking-ingredient-entry[hidden]{display:none!important}
 .ingredient-source-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

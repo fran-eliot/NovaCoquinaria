@@ -34,6 +34,20 @@ def exercise(site):
                 expect(page.locator("#status")).to_contain_text(str(catalog["recipe_count"]))
                 expect(page.locator("#results article")).to_have_count(min(24, catalog["recipe_count"]))
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                def card_actions_disjoint():
+                    card = page.locator("#results article").first
+                    cook = card.get_by_role("link", name="Preparar receta")
+                    plan = card.get_by_role("button", name="Planificar receta")
+                    expect(cook).to_be_visible()
+                    expect(plan).to_be_visible()
+                    first, second = cook.bounding_box(), plan.bounding_box()
+                    assert first and second
+                    assert (first["x"] + first["width"] + 4 <= second["x"] or
+                            second["x"] + second["width"] + 4 <= first["x"] or
+                            first["y"] + first["height"] + 4 <= second["y"] or
+                            second["y"] + second["height"] + 4 <= first["y"]), (
+                                "Las acciones de una tarjeta se solapan o carecen de separación")
+                card_actions_disjoint()
                 if catalog["recipe_count"] > 24:
                     page.locator("#next").click()
                     expect(page.locator("#page")).to_contain_text("Página 2")
@@ -74,6 +88,7 @@ def exercise(site):
                 expect(page.locator("#results article")).to_have_count(min(24, catalog["recipe_count"]))
                 page.set_viewport_size({"width": 1280, "height": 900})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                card_actions_disjoint()
                 assert not errors, errors
                 failed = browser.new_page()
                 failed.route("**/culinary_explorer.json", lambda route: route.abort())
