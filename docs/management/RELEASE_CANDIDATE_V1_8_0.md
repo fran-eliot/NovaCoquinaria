@@ -76,3 +76,15 @@ Conservar la separación entre la preparación del producto y la evidencia culin
 | Autorización para etiquetar/publicar | **No autorizada** |
 
 **Dictamen:** continuar en **candidata condicional / NO PUBLICAR**. Resolver las dos verificaciones externas pendientes y someter después la release a aprobación. No crear un tag basándose solo en los checks de la PR.
+
+## Preparación de publicación solicitada — 07-12-2026
+
+El propietario ha indicado **avanzar con v1.8.0**. Esta decisión permite preparar la publicación, pero **la release aún no se ha creado**, y se deben completar las verificaciones técnicas previas a etiquetar.
+
+- PR [#415](https://github.com/fran-eliot/NovaCoquinaria/pull/415) fusionada; sus tres workflows de PR terminaron en `success`.
+- Último `main` verificado antes de este paquete documental: `991714ca2db5b2051ae5f0678b0cea0b1a4797d4` (merge #415), sin divergencias. Al fusionar el paquete, **actualizar este SHA** para la publicación.
+- No se recuperó un listado exhaustivo de GitHub Releases ni confirmación del post-deploy público para el SHA final. La referencia exacta `v1.8.0` no existía en la comparación disponible antes de la preparación.
+- [Notas definitivas para GitHub Releases y procedimiento de publicación](./RELEASE_NOTES_V1_8_0.md) preparadas. El `CHANGELOG.md` permanece en `Unreleased` hasta que exista una release oficial.
+- **Limitación de ejecución:** la conexión GitHub actual no dispone de una acción de creación de tags o GitHub Releases. La publicación debe realizarse desde la interfaz de GitHub una vez comprobados los controles señalados.
+
+**Estado:** paquete de publicación preparado; **tag y release sin crear**. No considerar este documento como confirmación de publicación.
