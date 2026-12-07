@@ -24,6 +24,22 @@ function node(tag,text,cls) {
   return el;
 }
 function link(label,href) {const a=node("a",label);a.setAttribute("href",href);return a;}
+// Los enlaces de despensa son referencias editoriales, no parte del nombre visible.
+function appendPantryLinks(container, raw) {
+  const pattern=/\\[([^\\]\\n]+)\\]\\(\\.\\.\\/(11_Despensa\\/[^)\\n]+\\.md)\\)/g;
+  for(const match of String(raw).matchAll(pattern)){
+    const path=match[2];
+    const parts=path.split("/");
+    if(parts.length<3 || parts.some(p=>!p || p==="." || p===".." ||
+      /[\\\\:#?\\u0000-\\u001f\\u007f]/u.test(p)))continue;
+    const href=parts.map(encodeURIComponent).join("/").replace(/\\.md$/,".html");
+    const a=link("Consultar ficha: "+match[1],href);
+    a.className="ingredient-source-link";
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    container.append(a);
+  }
+}
 function safeHref(path,technique=false) {
   check(nonempty(path) && path.endsWith(".md") && !/[\\:#?\u0000-\u001f\u007f]/u.test(path) &&
     path.split("/").every(v=>v && v!=="." && v!=="..") &&
@@ -202,8 +218,9 @@ function renderRecipe(r) {
     const label=node("label",undefined,"check-row"),check=node("input");
     check.type="checkbox";
     check.addEventListener("change",refreshShoppingSelection);
-    label.append(check,node("span",e.raw));
+    label.append(check,inline(node("span",undefined,"ingredient-text"),e.raw));
     $("shopping-selection").append(label);
+    appendPantryLinks($("shopping-selection"),e.raw);
     shoppingChecks.push({check,position:e.position,optionality:e.optionality});
   }
   for(const [id,eligible] of [
@@ -265,7 +282,8 @@ function renderRecipe(r) {
     const hint=node("small",undefined,"scaled-ingredient-hint");
     hint.hidden=true;
     label.append(input,ingredientText,hint);
-    $("ingredients").append(label);inputs.push(input);ingredientRows.push({label,input,heading:groupHeading});inlineScaled.set(e.position,hint);
+    $("ingredients").append(label);appendPantryLinks($("ingredients"),e.raw);
+    inputs.push(input);ingredientRows.push({label,input,heading:groupHeading});inlineScaled.set(e.position,hint);
   }
   $("ingredient-filter-control").hidden=!inputs.length;
   if(!inputs.length) $("ingredients").append(node("p","No se reconocieron ingredientes; consulta la ficha."));
