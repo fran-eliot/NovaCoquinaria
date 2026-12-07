@@ -2,12 +2,25 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.3.0
+version: 3.4.0
 estado: estable
-ultima_revision: 2026-11-23
+ultima_revision: 2026-12-07
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — Aceptación dirigida y evaluación de release (07-12-2026)
+
+**Este corte prevalece sobre los bloques históricos posteriores.** La [PR #412](https://github.com/fran-eliot/NovaCoquinaria/pull/412) está fusionada en `main` (merge `16a91fc031ab5df68f7ef7b44b2e0022840c0064`), y sus tres workflows de PR finalizaron en `success`. La comparación con `main` se verificó sin diferencias en el momento de la revisión.
+
+- **Aceptación funcional dirigida de Recipe Assistant:** 18/18 casos preliminares satisfactorios en Chrome de escritorio, 6/6 recorridos comunicados como correctos en Chrome de Android real y verificación visual final positiva de botones del Explorador y enlaces de ingredientes. La incidencia inicial de descubribilidad de Shopping y la presentación Markdown quedaron aclaradas/corregidas. [Protocolo y trazabilidad](./PROTOCOLO_ACEPTACION_MANUAL_RECIPE_ASSISTANT.md).
+- **Alcance de evidencia:** comprobaciones manuales comunicadas, no auditoría general de accesibilidad ni certificación de todas las recetas. Faltan versiones exactas de dispositivos/navegadores, capturas y correspondencia documental completa con el SHA publicado.
+- **Cambios posteriores a v1.7.0:** la comparación `v1.7.0...main` devuelve 391 commits y 172 archivos cambiados al corte (125 bajo módulos culinarios; no todos son recetas nuevas). Las capacidades de feedback, progreso, UX, calidad editorial y verificación justifican **estudiar una nueva versión menor**.
+- **Release:** `v1.7.0` es la última publicación respaldada por la documentación de gestión y el tag disponible, pero no se ha podido enumerar exhaustivamente GitHub Releases. La propuesta **v1.8.0** es condicional, no está reservada ni aprobada; verificar versiones reales, despliegue público del commit candidato, CI y notas de release antes de solicitar publicación. [Evaluación de preparación](./EVALUACION_RELEASE_POST_ACEPTACION_RECIPE_ASSISTANT.md).
+- **Método:** ramas temáticas y pull requests; el propietario revisa, fusiona y elimina ramas. No fusionar, etiquetar ni publicar automáticamente.
+
+---
+
 
 ## Estado vigente — Consolidación de Recipe Assistant (23-11-2026)
 
