@@ -33,7 +33,7 @@ function appendPantryLinks(container, raw) {
     if(parts.length<3 || parts.some(p=>!p || p==="." || p===".." ||
       /[\\:#?\u0000-\u001f\u007f]/u.test(p)))continue;
     const href=parts.map(encodeURIComponent).join("/").replace(/\.md$/,".html");
-    const a=link("Consultar ficha: "+match[1],href);
+    const a=link("Ver ficha de "+match[1],href);
     a.className="ingredient-source-link";
     a.target="_blank";
     a.rel="noopener noreferrer";
@@ -219,8 +219,10 @@ function renderRecipe(r) {
     check.type="checkbox";
     check.addEventListener("change",refreshShoppingSelection);
     label.append(check,inline(node("span",undefined,"ingredient-text"),e.raw));
-    $("shopping-selection").append(label);
-    appendPantryLinks($("shopping-selection"),e.raw);
+    const item=node("div",undefined,"shopping-ingredient-entry");
+    item.append(label);
+    appendPantryLinks(item,e.raw);
+    $("shopping-selection").append(item);
     shoppingChecks.push({check,position:e.position,optionality:e.optionality});
   }
   for(const [id,eligible] of [
@@ -247,8 +249,8 @@ function renderRecipe(r) {
     const onlyPending=$("ingredient-only-pending").checked;
     const visibleGroups=new Set();
     for(const entry of ingredientRows){
-      entry.label.hidden=onlyPending && entry.input.checked;
-      if(!entry.label.hidden)visibleGroups.add(entry.heading);
+      entry.container.hidden=onlyPending && entry.input.checked;
+      if(!entry.container.hidden)visibleGroups.add(entry.heading);
     }
     for(const heading of new Set(ingredientRows.map(entry=>entry.heading)))
       heading.hidden=!visibleGroups.has(heading);
@@ -282,8 +284,11 @@ function renderRecipe(r) {
     const hint=node("small",undefined,"scaled-ingredient-hint");
     hint.hidden=true;
     label.append(input,ingredientText,hint);
-    $("ingredients").append(label);appendPantryLinks($("ingredients"),e.raw);
-    inputs.push(input);ingredientRows.push({label,input,heading:groupHeading});inlineScaled.set(e.position,hint);
+    const item=node("div",undefined,"cooking-ingredient-entry");
+    item.append(label);
+    appendPantryLinks(item,e.raw);
+    $("ingredients").append(item);
+    inputs.push(input);ingredientRows.push({label,container:item,input,heading:groupHeading});inlineScaled.set(e.position,hint);
   }
   $("ingredient-filter-control").hidden=!inputs.length;
   if(!inputs.length) $("ingredients").append(node("p","No se reconocieron ingredientes; consulta la ficha."));
