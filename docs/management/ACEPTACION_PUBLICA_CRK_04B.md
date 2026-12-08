@@ -29,3 +29,9 @@ El recorrido Chromium público en contexto desechable incluye acceso por modo Co
 | CRK-PUB-04 | Cambiar a Recetas | Filtros y resultados anteriores conservados; no desbordamiento ni controles superpuestos |
 
 Los casos son de consulta, no requieren preparación de recetas, almacenamiento personal, compras ni planificación real. Estado de aceptación visual manual: NE hasta disponer de observación. No publicar release por la mera ejecución de CI. v1.8.0 permanece vigente.
+
+## Observación manual comunicada (08-12-2026)
+
+El propietario comunica resultados satisfactorios para CRK-PUB-01, 02 y 04, sin desglose por dispositivo. CRK-PUB-03 queda pendiente: no localizó PLA-0213 ni el arroz mediante «arroz de calabaza». La captura de la evidencia de teriyaki muestra el enlace Markdown literal. No se acredita todavía aceptación completa.
+
+La búsqueda se ajusta para combinar palabras del título o identificador, aunque no sean contiguas, y restablecer un filtro incompatible al introducir un identificador completo existente. Si una búsqueda sin resultados tiene filtro activo, se recuerda la opción Todos. La evidencia presenta un enlace al destino canónico validado y conserva el fragmento original en un desplegable separado, sin interpretar HTML ni rutas arbitrarias del fragmento. Se mantiene la procedencia y la dirección de cada ocurrencia. Repetir los casos afectados tras el despliegue.
