@@ -50,6 +50,9 @@ def exercise(site):
                     evidence=page.locator("[data-direction=outgoing] summary").first
                     evidence.focus();page.keyboard.press("Enter")
                     expect(page.locator("[data-direction=outgoing] details").first).to_have_attribute("open","")
+                    outgoing=page.locator("[data-direction=outgoing] article > details").first
+                    expect(outgoing.locator("a").first).to_have_attribute("href",raw["nodes"]["PLA-0213"]["href"])
+                    expect(outgoing.locator("a").nth(1)).to_have_attribute("href",raw["nodes"]["REC-0158"]["href"])
                     page.locator("[data-direction=outgoing]").get_by_role("button",name="Consultar REC-0158").click()
                     expect(page.locator("[data-direction=incoming]")).to_contain_text("PLA-0213")
                     expect(page.locator("[data-direction=outgoing]")).not_to_contain_text("PLA-0213")
@@ -67,9 +70,13 @@ def exercise(site):
                     link=evidence.get_by_role("link",name="Salsa teriyaki base")
                     expect(link).to_have_attribute("href",raw["nodes"]["PLA-0012"]["href"])
                     expect(link).to_be_visible()
+                    origin=evidence.get_by_role("link",name="Caballa japonesa (REC-0009)",exact=True)
+                    expect(origin).to_have_attribute("href",raw["nodes"]["REC-0009"]["href"])
+                    expect(origin).to_be_visible()
                     expect(evidence.locator("pre")).not_to_be_visible()
                     evidence.get_by_text("Ver fragmento Markdown original",exact=True).click()
                     expect(evidence.locator("pre")).to_contain_text("[Salsa teriyaki base]")
+                    expect(evidence).to_contain_text(raw["nodes"]["REC-0009"]["path"])
                     page.locator("#knowledge-search").fill("arroz de calabaza")
                     expect(page.get_by_role("button",name="Consultar REC-0158")).to_be_visible()
                     page.locator("#knowledge-search").fill("PLA-0014")
