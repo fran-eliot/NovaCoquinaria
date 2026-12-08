@@ -95,8 +95,13 @@ export function installKnowledgeMode(catalog){
   }
   function filter(){
     if(!view)return;
-    const term=normalize($("knowledge-search").value.trim()),type=$("knowledge-kind").value;
-    rows=Object.values(view.nodes).filter(n=>(!type||n.tipo===type) && normalize(n.titulo+" "+n.id).includes(term))
+    const term=normalize($("knowledge-search").value.trim()),tokens=term.split(/\s+/).filter(Boolean);
+    const exact=Object.values(view.nodes).find(n=>normalize(n.id)===term);
+    if(exact && $("knowledge-kind").value && $("knowledge-kind").value!==exact.tipo){
+      $("knowledge-kind").value="";
+    }
+    const type=$("knowledge-kind").value;
+    rows=Object.values(view.nodes).filter(n=>(!type||n.tipo===type) && tokens.every(token=>normalize(n.titulo+" "+n.id).includes(token)))
       .sort((a,b)=>compare(normalize(a.titulo),normalize(b.titulo))||compare(a.id,b.id));
     page=0;$("knowledge-detail").hidden=true;render();
   }
@@ -106,7 +111,7 @@ export function installKnowledgeMode(catalog){
     $("knowledge-pagination").hidden=pages<=1;
     $("knowledge-page").textContent="Página "+(page+1)+" de "+pages;
     $("knowledge-prev").disabled=page===0;$("knowledge-next").disabled=page+1>=pages;
-    $("knowledge-status").textContent=total?total+" documentos · mostrando "+(page*size+1)+"–"+Math.min(total,(page+1)*size):"Sin resultados de conocimiento.";
+    $("knowledge-status").textContent=total?total+" documentos · mostrando "+(page*size+1)+"–"+Math.min(total,(page+1)*size):"Sin resultados de conocimiento."+( $("knowledge-kind").value ? " Prueba con el tipo Todos." : "");
     $("knowledge-results").replaceChildren(...rows.slice(page*size,(page+1)*size).map(n=>{
       const a=el("article"),h=el("h4",n.titulo);a.append(h,el("p",types[n.tipo]+" · "+n.id),
         el("p",counts(view,n.id,"incoming")+" documentos entrantes · "+counts(view,n.id,"outgoing")+" salientes"),
@@ -135,7 +140,12 @@ export function installKnowledgeMode(catalog){
         a.append(el("h5",node.titulo+" · "+other),button("Consultar "+other,()=>detail(other)));
         for(const e of edges.sort((a,b)=>a.ordinal-b.ordinal)){
           const d=el("details");d.append(el("summary","Ver evidencia · línea "+e.source_location.start_line),
-            el("p","Origen: "+view.nodes[e.source_id].path),el("p","Sección: "+(e.heading??"Sin encabezado")),el("pre",e.evidence));a.append(d);
+            el("p","Origen: "+view.nodes[e.source_id].path),el("p","Sección: "+(e.heading??"Sin encabezado")));
+          const target=view.nodes[e.target_id],link=el("a",e.label.trim()||target.titulo);
+          link.href=knowledgeHref(target);
+          const reference=el("p","Referencia documental: ");reference.append(link);
+          const raw=el("details");raw.append(el("summary","Ver fragmento Markdown original"),el("pre",e.evidence));
+          d.append(reference,raw);a.append(d);
         }
         section.append(a);
       }
