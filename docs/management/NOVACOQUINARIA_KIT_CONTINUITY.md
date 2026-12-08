@@ -2,12 +2,24 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.9.0
+version: 4.0.0
 estado: estable
 ultima_revision: 2026-12-08
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — Cierre funcional CRK-04B y evaluación de release (08-12-2026)
+
+Este corte prevalece sobre los estados históricos. La [PR #436](https://github.com/fran-eliot/NovaCoquinaria/pull/436) está fusionada en main (`1e165ed60103eb27d2b6ff23d55ac5bc142cba08`); los tres workflows de PR concluyeron en success. Última release confirmada: v1.8.0. La candidata v1.9.0 no está publicada ni aprobada.
+
+- [Aceptación CRK-04B](./ACEPTACION_PUBLICA_CRK_04B.md): cuatro casos funcionales confirmados por el propietario tras #435, sin desglose por dispositivo. #436 añade enlaces canónicos al origen, con ruta y evidencia Markdown preservadas.
+- Modo Conocimiento integrado en Explorer: 675 activos, 820 ocurrencias y 772 pares dirigidos en el corte CRK-03; carga diferida, búsqueda por palabras e ID, direcciones independientes y navegación al origen y destino. Referencia documental no implica aplicación culinaria demostrada.
+- CKR-04A permanece experimental y local: no se acredita sostenibilidad editorial humana ni se integra la inteligencia de requisitos en Assistant.
+- [Evaluación de preparación](./EVALUACION_RELEASE_POST_CRK_04B.md): se recomienda una versión menor por la nueva capacidad integrada, condicionada a verificación de publicación del candidato y decisión expresa del propietario. No iniciar otra capacidad ni ampliar el recetario por inercia.
+- Método: Markdown canónico, ramas temáticas y PR en español; el propietario revisa, fusiona y elimina ramas y decide releases. Sin pruebas domésticas exigidas.
+
+---
 
 ## Estado vigente — CRK-04A validada (08-12-2026)
 
