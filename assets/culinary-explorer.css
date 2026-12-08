@@ -15,3 +15,12 @@
 #results button.recipe-card-action{background:var(--card);color:var(--ink);border-color:var(--line)}
 #results .recipe-card-action:hover{filter:brightness(.94)}
 @media(max-width:420px){#results .recipe-card-action{flex:1 1 11rem}}
+
+#knowledge-mode [hidden], #recipe-mode[hidden], #knowledge-mode[hidden] {display:none!important}
+#knowledge-mode pre {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#knowledge-mode p, #knowledge-mode h3, #knowledge-mode h4, #knowledge-mode h5 {overflow-wrap:anywhere}
+#knowledge-mode article {margin:.75rem 0}
+#knowledge-mode button {max-width:100%;white-space:normal}
+#knowledge-detail {margin-top:1rem}
+.knowledge-direction {margin-top:1rem;border-top:1px solid #aeb8af;padding-top:.7rem}
+#mode-recipes[aria-pressed="false"], #mode-knowledge[aria-pressed="false"] {background:transparent;color:inherit;border:1px solid currentColor}

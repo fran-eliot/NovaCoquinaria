@@ -26,7 +26,19 @@ def check_site(site):
         seen.add(destination)
     if len(seen) != catalog["recipe_count"]:
         raise ValueError("Inventario inconsistente")
-    return {"source_commit": catalog["source_commit"], "catalog_sha256": hashlib.sha256(raw).hexdigest(),
+    knowledge_raw = (root / "culinary_knowledge.json").read_bytes()
+    knowledge = json.loads(knowledge_raw)
+    if (knowledge["source_commit"], knowledge["index_sha256"]) != (catalog["source_commit"], catalog["index_sha256"]):
+        raise ValueError("Conocimiento incompatible")
+    paths = set()
+    for node in knowledge["nodes"].values():
+        destination = (root / unquote(node["href"])).resolve()
+        if not destination.is_relative_to(root) or not destination.is_file() or destination in paths:
+            raise ValueError(f"Destino de conocimiento inválido: {node['id']}")
+        paths.add(destination)
+    if not (root / "assets/culinary-knowledge-ui.mjs").is_file():
+        raise ValueError("Módulo de conocimiento ausente")
+    return {"knowledge_sha256": hashlib.sha256(knowledge_raw).hexdigest(), "knowledge_nodes": len(paths), "source_commit": catalog["source_commit"], "catalog_sha256": hashlib.sha256(raw).hexdigest(),
             "recipes": len(seen), "resources": len(required)}
 
 

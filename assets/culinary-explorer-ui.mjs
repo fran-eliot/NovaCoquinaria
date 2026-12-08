@@ -1,3 +1,4 @@
+import {installKnowledgeMode} from "./culinary-knowledge-ui.mjs";
 import {storeSelection} from "./culinary-planner-recipe-transfer.mjs";
 import {createSearch} from "./culinary-explorer-search.mjs";
 
@@ -139,6 +140,7 @@ async function init() {
     if (!response.ok) throw new Error("Catálogo no disponible");
     catalog = await response.json();
     engine = validateCatalog(catalog);
+    installKnowledgeMode(catalog);
     for (const [value,label] of Object.entries(modules)) {
       if (!engine.modules.includes(value)) continue;
       const option = element("option",label);
