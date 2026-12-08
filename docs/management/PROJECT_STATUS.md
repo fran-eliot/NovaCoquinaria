@@ -2,7 +2,7 @@
 id: DOC-0011
 titulo: Estado del Proyecto
 tipo: gestion
-version: 4.1
+version: 4.2
 estado: estable
 ultima_revision: 2026-12-08
 ---
@@ -30,11 +30,11 @@ No documenta la evolución histórica del proyecto ni planifica su futuro.
 |---------|-------|
 | Proyecto | NovaCoquinaria |
 | Sistema | GASTRO (SGCC) |
-| Versión publicada | **v1.8.0 — Culinary Quality & Recipe Assistant** |
+| Versión publicada | **v1.9.0 — Culinary Knowledge Explorer** |
 | Estado | 🟢 Desarrollo activo |
-| Fase | CKR-01 — diagnóstico de utilidad y fiabilidad |
+| Fase | CRK-04B — consolidada |
 | Madurez global | Pendiente de reevaluación con auditoría actualizada |
-| Próximo objetivo | Revisar cierre documental CKR-01 y propuesta CKR-02 de requisitos culinarios |
+| Próximo objetivo | Revisión estratégica global posterior a v1.9.0 |
 
 ---
 
@@ -50,7 +50,11 @@ El sistema de auditoría del conocimiento permite medir automáticamente la cobe
 
 ---
 
-## Corte vigente — decisión CKR-01D (2026-12-08)
+## Corte vigente — publicación v1.9.0 (2026-12-08)
+
+La release v1.9.0 está publicada según confirmación del propietario; su tag coincide con el merge #437 (`58190f902c45f71c95ef453b23cc28ed1d181177`). Los workflows de PR y main finalizaron correctamente. CRK-04B incorpora el modo Conocimiento con cuatro casos de aceptación dirigida confirmados y enlaces a origen y destino. CKR-04A permanece experimental, sin integración productiva. El [Kit de continuidad](./NOVACOQUINARIA_KIT_CONTINUITY.md) recoge los límites y la situación vigente. No hay nueva fase de desarrollo aprobada.
+
+## Corte histórico — decisión CKR-01D (2026-12-08)
 
 Las PR #418 y #419 están integradas; sus tres workflows de PR respectivos finalizaron correctamente. El [diagnóstico CKR-01](./DIAGNOSTICO_CKR_01_UTILIDAD_FIABILIDAD.md) contrasta 12 casos sobre 15 recetas y 12 documentos mediante lectura e inspección estática, sin ejecución específica de navegador ni cocina doméstica. La [decisión CKR-01D](./DECISION_ESTRATEGICA_POST_CKR_01.md) propone inteligencia de requisitos en alcance reducido y contrato CKR-02 sujeto a aprobación independiente; no entrega productiva. La release sigue en v1.8.0.
 

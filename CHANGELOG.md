@@ -75,7 +75,29 @@ MAJOR.MINOR.PATCH
 
 ### Changed
 
-- _(Reservado para cambios posteriores a v1.8.0.)_
+- _(Reservado para cambios posteriores a v1.9.0.)_
+
+---
+
+## [1.9.0] - 2026-12-08
+
+### Added
+
+- Modo Conocimiento de Culinary Explorer: consulta documental bidireccional de recetas, técnicas y plantillas, búsqueda por título e identificador y filtrado por tipo.
+- Proyección determinista de 675 activos, 820 ocurrencias y 772 pares dirigidos en el corte CRK-03.
+- Evidencias desplegables con sección, línea, procedencia, enlaces canónicos de origen y destino y fragmento Markdown original.
+- Diagnóstico CKR-01 y prototipos locales de inteligencia de requisitos CKR-02–04A, sin integración productiva.
+
+### Improved
+
+- Carga diferida del conocimiento y conservación de filtros de recetas.
+- Pruebas de integridad, consistencia de catálogos y recorridos Chromium; verificación pública HTTP ampliada.
+- Búsqueda por palabras no contiguas y acceso por identificador exacto.
+
+### Limitations
+
+- Las referencias documentales no demuestran aplicación culinaria; no se acredita sostenibilidad editorial de anotaciones CKR.
+- La aceptación dirigida no certifica el corpus ni constituye una auditoría integral de accesibilidad.
 
 ---
 

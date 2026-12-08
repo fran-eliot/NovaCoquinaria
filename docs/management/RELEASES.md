@@ -2,9 +2,9 @@
 id: DOC-0013
 titulo: Releases
 tipo: gestion
-version: 2.4
+version: 2.5
 estado: estable
-ultima_revision: 2026-12-07
+ultima_revision: 2026-12-08
 ---
 
 # Releases
@@ -82,6 +82,7 @@ Cada Release consolida una nueva capacidad antes de incorporar la siguiente.
 | v1.6.0 | ✅ | Culinary Knowledge & Retrieval |
 | v1.7.0 | ✅ | Culinary Applications & Workflows |
 | v1.8.0 | ✅ | Culinary Quality & Recipe Assistant |
+| v1.9.0 | ✅ | Culinary Knowledge Explorer |
 
 ---
 
@@ -339,6 +340,29 @@ Las cinco aplicaciones resultan más útiles en recorridos reales de consulta, p
 **Publicada el 2026-12-07 (confirmación del propietario):** [v1.8.0](https://github.com/fran-eliot/NovaCoquinaria/releases/tag/v1.8.0).
 
 La etiqueta `v1.8.0` se verificó en el repositorio sobre el commit `01a6c81ef0dfbc4eb447615486dab0a98f0e7b55`, coincidente con `main` en la comprobación realizada. La sincronización documental posterior no altera esa etiqueta.
+
+---
+
+## v1.9.0 · Culinary Knowledge Explorer
+
+### Propósito
+
+Explorar el conocimiento documentado de forma estructurada y trazable, más allá de la recuperación de recetas.
+
+### Capacidades incorporadas
+
+- Modo Conocimiento integrado en Explorer con búsqueda y consulta bidireccional de recetas, técnicas y plantillas.
+- Evidencia, procedencia y enlaces canónicos de origen y destino.
+- Proyección de conocimiento reproducible y controles de coherencia y publicación.
+- Diagnóstico de fiabilidad y experimentación de requisitos culinarios separada de las funcionalidades productivas.
+
+### Impacto y límites
+
+Las relaciones documentales pasan a ser consultables sin duplicar la fuente Markdown. No equivalen a aplicación culinaria demostrada ni a inferencia semántica. El prototipo CKR sigue siendo local.
+
+### Estado y publicación
+
+**Publicada el 2026-12-08 (confirmación del propietario):** [v1.9.0](https://github.com/fran-eliot/NovaCoquinaria/releases/tag/v1.9.0). Tag verificado en `58190f902c45f71c95ef453b23cc28ed1d181177` (merge #437), idéntico a main al consultar. Los workflows de PR y main finalizaron correctamente. La sincronización documental no cambia la etiqueta.
 
 ---
 
