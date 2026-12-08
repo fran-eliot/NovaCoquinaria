@@ -56,6 +56,32 @@ def fixture():
             "sha256": hashlib.sha256(recipe_bytes).hexdigest(),
             "source_sha256": recipe["source_sha256"], "href": recipe["href"]}},
     }).encode()
+    paths = {"PLA-0213":"12_Plantillas/05_Arroces/arroz_meloso_o_caldoso_base.html",
+             "TEC-0030":"00_Bases/03_Tecnicas/controlar_arroz_meloso_y_caldoso.html",
+             "REC-0158":"01_Arroces/arroz_meloso_de_calabaza_y_setas.html"}
+    # Add the known sample recipe to both public catalogs.
+    catalog = json.loads(data["culinary_explorer.json"])
+    catalog["recipes"].append({"id":"REC-0158","title":"Arroz meloso"})
+    catalog["recipe_count"] = 2
+    data["culinary_explorer.json"] = json.dumps(catalog).encode()
+    manifest = json.loads(data["recipe_assistant/manifest.json"])
+    manifest["recipe_count"] = 2
+    data["recipe_assistant/manifest.json"] = json.dumps(manifest).encode()
+    nodes = {i:{"tipo":"receta" if i.startswith("REC") else "plantilla" if i.startswith("PLA") else "tecnica",
+                "href":path} for i,path in paths.items()}
+    nodes[recipe_id] = {"tipo":"receta","href":recipe["href"]}
+    data["culinary_knowledge.json"] = json.dumps({"crk_version":"0.1.0","stage":"reusable_knowledge_preview",
+        "source_commit":SHA,"index_sha256":"0"*64,"nodes":nodes,
+        "index":{i:{"incoming":[],"outgoing":[]} for i in nodes},"occurrences":{},"inventory":{"occurrences":0}}).encode()
+    knowledge = json.loads(data["culinary_knowledge.json"])
+    key = "PLA-0213:0"
+    knowledge["occurrences"][key] = {"source_id":"PLA-0213","target_id":"REC-0158"}
+    knowledge["index"]["PLA-0213"]["outgoing"] = [key]
+    knowledge["index"]["REC-0158"]["incoming"] = [key]
+    knowledge["inventory"]["occurrences"] = 1
+    data["culinary_knowledge.json"] = json.dumps(knowledge).encode()
+    for path in paths.values():data[path]=b"<html>original</html>"
+    data["assets/culinary-knowledge-ui."+"b"*20+".mjs"] = b"export const ok=true;"
     return data
 
 
@@ -74,8 +100,11 @@ class PublicSmokeTests(unittest.TestCase):
         result = inspect(BASE, self.opener(data, seen))
         self.assertTrue(result["passed"])
         self.assertEqual(len(result["pages"]), 5)
-        self.assertEqual(result["catalog_recipes"], 1)
-        self.assertEqual(result["assets_checked"], 6)
+        self.assertEqual(result["catalog_recipes"], 2)
+        self.assertEqual(result["assets_checked"], 7)
+        self.assertEqual(result["knowledge_nodes"],4)
+        self.assertEqual(result["knowledge_occurrences"],1)
+        self.assertEqual(result["knowledge_sample_paths"],3)
         self.assertEqual(result["sample_recipe_id"], "REC-0017")
         self.assertTrue(result["sample_recipe_integrity"])
         self.assertFalse(result["manual_browser_acceptance"])
@@ -130,6 +159,27 @@ class PublicSmokeTests(unittest.TestCase):
         data["recipe_assistant/manifest.json"] = json.dumps(manifest).encode()
         with self.assertRaisesRegex(ValueError, "payload/catalog mismatch"):
             inspect(BASE, self.opener(data, seen))
+
+    def test_knowledge_mismatch_is_rejected(self):
+        for field in ("source_commit","index_sha256"):
+            data=fixture(); knowledge=json.loads(data["culinary_knowledge.json"]);knowledge[field]="bad"
+            data["culinary_knowledge.json"]=json.dumps(knowledge).encode()
+            with self.assertRaisesRegex(ValueError,"knowledge/catalog disagreement"):
+                inspect(BASE,self.opener(data,[]))
+
+    def test_knowledge_missing_occurrence_is_rejected(self):
+        data=fixture();knowledge=json.loads(data["culinary_knowledge.json"])
+        knowledge["index"]["REC-0158"]["incoming"]=[]
+        data["culinary_knowledge.json"]=json.dumps(knowledge).encode()
+        with self.assertRaisesRegex(ValueError,"occurrence reconciliation"):
+            inspect(BASE,self.opener(data,[]))
+
+    def test_knowledge_sample_path_is_rejected(self):
+        data=fixture();knowledge=json.loads(data["culinary_knowledge.json"])
+        knowledge["nodes"]["PLA-0213"]["href"]="../bad.html"
+        data["culinary_knowledge.json"]=json.dumps(knowledge).encode()
+        with self.assertRaisesRegex(ValueError,"sample path mismatch"):
+            inspect(BASE,self.opener(data,[]))
 
     def test_missing_asset_is_not_accepted(self):
         data, seen = fixture(), []

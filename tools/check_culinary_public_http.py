@@ -107,6 +107,40 @@ def inspect(base, opener=urlopen):
     for field in ("source_commit", "index_sha256", "recipe_count"):
         if catalog.get(field) != manifest.get(field):
             raise ValueError(f"Catalog/manifest disagreement: {field}")
+    knowledge_raw = fetch(base, "culinary_knowledge.json", opener)
+    knowledge = json.loads(knowledge_raw.decode("utf-8"))
+    if (knowledge.get("crk_version"), knowledge.get("stage")) != ("0.1.0", "reusable_knowledge_preview"):
+        raise ValueError("Public knowledge version incompatible")
+    for field in ("source_commit", "index_sha256"):
+        if knowledge.get(field) != catalog.get(field):
+            raise ValueError(f"Public knowledge/catalog disagreement: {field}")
+    nodes, index, edges = knowledge["nodes"], knowledge["index"], knowledge["occurrences"]
+    if {i for i,n in nodes.items() if n["tipo"] == "receta"} != {r["id"] for r in catalog["recipes"]}:
+        raise ValueError("Public knowledge recipe identity mismatch")
+    if set(index) != set(nodes) or any(set(idx) != {"incoming", "outgoing"} for idx in index.values()):
+        raise ValueError("Public knowledge index mismatch")
+    for direction, endpoint in (("incoming","target_id"),("outgoing","source_id")):
+        keys = []
+        for identity, idx in index.items():
+            for key in idx[direction]:
+                if key not in edges or edges[key][endpoint] != identity:
+                    raise ValueError("Public knowledge occurrence mismatch")
+                keys.append(key)
+        if sorted(keys) != sorted(edges):
+            raise ValueError("Public knowledge occurrence reconciliation failed")
+    if knowledge["inventory"]["occurrences"] != len(edges):
+        raise ValueError("Public knowledge count mismatch")
+    # Fixed local targets: avoid following arbitrary URLs in a public payload.
+    sample_paths = {"PLA-0213":"12_Plantillas/05_Arroces/arroz_meloso_o_caldoso_base.html",
+                    "TEC-0030":"00_Bases/03_Tecnicas/controlar_arroz_meloso_y_caldoso.html",
+                    "REC-0158":"01_Arroces/arroz_meloso_de_calabaza_y_setas.html"}
+    for identity, path in sample_paths.items():
+        if nodes.get(identity, {}).get("href") != path:
+            raise ValueError("Public knowledge sample path mismatch")
+        fetch(base, path, opener)
+    entry_module = next(path for path in resources if re.fullmatch(r"assets/culinary-explorer-ui\.[a-f0-9]{20}\.mjs", path))
+    knowledge_module = entry_module.replace("culinary-explorer-ui.", "culinary-knowledge-ui.")
+    resources.add(knowledge_module)
     recipe_id = "REC-0017"
     entry = manifest.get("recipes", {}).get(recipe_id)
     if not isinstance(entry, dict):
@@ -141,6 +175,10 @@ def inspect(base, opener=urlopen):
         "catalog_recipes": len(catalog["recipes"]),
         "source_commit": catalog["source_commit"],
         "assistant_manifest": True,
+        "knowledge_nodes": len(nodes),
+        "knowledge_occurrences": len(edges),
+        "knowledge_sha256": hashlib.sha256(knowledge_raw).hexdigest(),
+        "knowledge_sample_paths": len(sample_paths),
         "sample_recipe_id": recipe_id,
         "sample_recipe_integrity": True,
         "manual_browser_acceptance": False,
