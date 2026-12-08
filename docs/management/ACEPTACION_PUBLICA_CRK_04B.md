@@ -35,3 +35,10 @@ Los casos son de consulta, no requieren preparación de recetas, almacenamiento 
 El propietario comunica resultados satisfactorios para CRK-PUB-01, 02 y 04, sin desglose por dispositivo. CRK-PUB-03 queda pendiente: no localizó PLA-0213 ni el arroz mediante «arroz de calabaza». La captura de la evidencia de teriyaki muestra el enlace Markdown literal. No se acredita todavía aceptación completa.
 
 La búsqueda se ajusta para combinar palabras del título o identificador, aunque no sean contiguas, y restablecer un filtro incompatible al introducir un identificador completo existente. Si una búsqueda sin resultados tiene filtro activo, se recuerda la opción Todos. La evidencia presenta un enlace al destino canónico validado y conserva el fragmento original en un desplegable separado, sin interpretar HTML ni rutas arbitrarias del fragmento. Se mantiene la procedencia y la dirección de cada ocurrencia. Repetir los casos afectados tras el despliegue.
+
+
+## Confirmación posterior a la corrección (08-12-2026)
+
+La [PR #435](https://github.com/fran-eliot/NovaCoquinaria/pull/435) quedó fusionada en 39c77a7a3a67a75389e8c20741d56181998fabe8; los tres workflows de PR y el [despliegue público](https://github.com/fran-eliot/NovaCoquinaria/actions/runs/48141322099) concluyeron correctamente. El propietario confirma las comprobaciones pendientes de búsqueda y presentación; los cuatro casos CRK-PUB quedan aceptados según comunicación directa, sin desglose por dispositivo ni certificación culinaria.
+
+Como refinamiento final de navegación se añade un enlace canónico al documento de origen de cada ocurrencia, distinto del enlace al destino. La ruta Markdown exacta se conserva junto al fragmento original. La mejora queda pendiente de verificación del nuevo commit y despliegue; no modifica el índice ni la evidencia.

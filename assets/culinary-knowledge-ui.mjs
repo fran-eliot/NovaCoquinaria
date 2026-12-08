@@ -139,12 +139,15 @@ export function installKnowledgeMode(catalog){
         const a=el("article"),node=view.nodes[other];
         a.append(el("h5",node.titulo+" · "+other),button("Consultar "+other,()=>detail(other)));
         for(const e of edges.sort((a,b)=>a.ordinal-b.ordinal)){
+          const origin=view.nodes[e.source_id],originLink=el("a",origin.titulo+" ("+origin.id+")");
+          originLink.href=knowledgeHref(origin);
+          const originLine=el("p","Origen: ");originLine.append(originLink);
           const d=el("details");d.append(el("summary","Ver evidencia · línea "+e.source_location.start_line),
-            el("p","Origen: "+view.nodes[e.source_id].path),el("p","Sección: "+(e.heading??"Sin encabezado")));
+            originLine,el("p","Sección: "+(e.heading??"Sin encabezado")));
           const target=view.nodes[e.target_id],link=el("a",e.label.trim()||target.titulo);
           link.href=knowledgeHref(target);
           const reference=el("p","Referencia documental: ");reference.append(link);
-          const raw=el("details");raw.append(el("summary","Ver fragmento Markdown original"),el("pre",e.evidence));
+          const raw=el("details");raw.append(el("summary","Ver fragmento Markdown original"),el("p","Ruta de origen: "+origin.path),el("pre",e.evidence));
           d.append(reference,raw);a.append(d);
         }
         section.append(a);
