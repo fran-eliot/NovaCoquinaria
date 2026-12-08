@@ -1,0 +1,310 @@
+[
+  {
+    "family": "R1",
+    "recipe_id": "REC-362",
+    "checks": [
+      {
+        "kind": "positive",
+        "assertion": "R1a:requirement",
+        "path": [
+          "tree",
+          "type"
+        ],
+        "equals": "any"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R1a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "min"
+        ],
+        "equals": "10"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R1a:requirement",
+        "path": [
+          "tree",
+          "quantity_scope"
+        ],
+        "equals": "shared"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R1b:reference",
+        "path": [
+          "expanded"
+        ],
+        "equals": false
+      },
+      {
+        "kind": "negative",
+        "assertion": "R1b:allocation",
+        "path": [
+          "allocation",
+          "parts"
+        ],
+        "equals": null
+      }
+    ]
+  },
+  {
+    "family": "R2",
+    "recipe_id": "REC-0158",
+    "checks": [
+      {
+        "kind": "positive",
+        "assertion": "R2a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "min"
+        ],
+        "equals": "950"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R2a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "max"
+        ],
+        "equals": "1150"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R2a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "status"
+        ],
+        "equals": "range"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R2b:requirement",
+        "path": [
+          "tree",
+          "presence"
+        ],
+        "equals": "optional"
+      }
+    ]
+  },
+  {
+    "family": "R3",
+    "recipe_id": "REC-0174",
+    "checks": [
+      {
+        "kind": "positive",
+        "assertion": "R3a:condition-0",
+        "path": [
+          "condition",
+          "text"
+        ],
+        "equals": "refrigeradas o descongeladas en frío"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R3a:requirement",
+        "path": [
+          "tree",
+          "presence"
+        ],
+        "equals": "required"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R3a:condition-0",
+        "path": [
+          "evaluated"
+        ],
+        "equals": false
+      },
+      {
+        "kind": "positive",
+        "assertion": "R3b:requirement",
+        "path": [
+          "tree",
+          "presence"
+        ],
+        "equals": "optional"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R3c:requirement",
+        "path": [
+          "tree",
+          "presence"
+        ],
+        "equals": "optional"
+      }
+    ]
+  },
+  {
+    "family": "R4",
+    "recipe_id": "REC-0035",
+    "checks": [
+      {
+        "kind": "positive",
+        "assertion": "R4a:requirement",
+        "path": [
+          "tree",
+          "qualifiers"
+        ],
+        "equals": [
+          "cocidos",
+          "escurridos"
+        ]
+      },
+      {
+        "kind": "positive",
+        "assertion": "R4a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "min"
+        ],
+        "equals": "400"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R4a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "ingredient_id"
+        ],
+        "equals": null
+      },
+      {
+        "kind": "negative",
+        "assertion": "R4a:condition-0",
+        "path": [
+          "evaluated"
+        ],
+        "equals": false
+      }
+    ]
+  },
+  {
+    "family": "R5",
+    "recipe_id": "REC-0220",
+    "checks": [
+      {
+        "kind": "positive",
+        "assertion": "R5c:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "min"
+        ],
+        "equals": "80"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R5c:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "max"
+        ],
+        "equals": "150"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R5c:allocation",
+        "path": [
+          "allocation",
+          "parts"
+        ],
+        "equals": null
+      },
+      {
+        "kind": "negative",
+        "assertion": "R5a:requirement",
+        "path": [
+          "tree",
+          "presence"
+        ],
+        "equals": "optional"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R5b:condition-0",
+        "path": [
+          "condition",
+          "scope"
+        ],
+        "equals": "adjustment"
+      }
+    ]
+  },
+  {
+    "family": "R6",
+    "recipe_id": "REC-321",
+    "checks": [
+      {
+        "kind": "positive",
+        "assertion": "R6a:allocation",
+        "path": [
+          "allocation",
+          "total"
+        ],
+        "equals": "750"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R6a:allocation",
+        "path": [
+          "allocation",
+          "parts",
+          0,
+          "value"
+        ],
+        "equals": "250"
+      },
+      {
+        "kind": "positive",
+        "assertion": "R6a:allocation",
+        "path": [
+          "allocation",
+          "parts",
+          1,
+          "value"
+        ],
+        "equals": "500"
+      },
+      {
+        "kind": "negative",
+        "assertion": "R6a:adjustment",
+        "path": [
+          "amount"
+        ],
+        "equals": null
+      },
+      {
+        "kind": "negative",
+        "assertion": "R6a:requirement",
+        "path": [
+          "quantities",
+          0,
+          "quantity",
+          "max"
+        ],
+        "equals": "750"
+      }
+    ]
+  }
+]
