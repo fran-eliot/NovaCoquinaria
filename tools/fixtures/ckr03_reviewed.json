@@ -1,0 +1,406 @@
+{
+  "source_commit": "f2c22bd083bb0775153185d4c54f4eafd7504ae1",
+  "projection_sha256": "fec9dd0286d58ab67557652d86e3899b4e5221a080a4fdc10d23c744923fd3c2",
+  "cases": [
+    {
+      "id": "R1a",
+      "recipe_id": "REC-362",
+      "path": "06_Pescados_y_Mariscos/salmon_teriyaki_al_horno_con_sesamo.md",
+      "positions": [
+        4
+      ],
+      "evidence": [
+        {
+          "line": 35,
+          "text": "- 10 g de azúcar o miel"
+        }
+      ],
+      "tree": {
+        "type": "any",
+        "presence": "required",
+        "quantity_scope": "shared",
+        "children": [
+          {
+            "type": "atom",
+            "label": "azúcar",
+            "presence": "required"
+          },
+          {
+            "type": "atom",
+            "label": "miel",
+            "presence": "required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R1b",
+      "recipe_id": "REC-362",
+      "path": "06_Pescados_y_Mariscos/salmon_teriyaki_al_horno_con_sesamo.md",
+      "positions": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "evidence": [
+        {
+          "line": 32,
+          "text": "- 45 ml de salsa de soja clara"
+        },
+        {
+          "line": 33,
+          "text": "- 35 ml de mirin"
+        },
+        {
+          "line": 34,
+          "text": "- 20 ml de agua"
+        },
+        {
+          "line": 36,
+          "text": "- 10 g de jengibre fresco rallado"
+        },
+        {
+          "line": 37,
+          "text": "- 1 diente pequeño de ajo rallado"
+        },
+        {
+          "line": 46,
+          "text": "2. Mezclar soja, mirin, agua, azúcar, jengibre y ajo en cazo limpio y reducir suavemente 4–6 minutos hasta obtener salsa ligeramente brillante."
+        },
+        {
+          "line": 47,
+          "text": "3. Colocar el salmón en una fuente aceitada, pincelar con una parte de la salsa limpia y reservar el resto aparte para el final."
+        },
+        {
+          "line": 49,
+          "text": "5. Pincelar con el resto de la salsa reducida; si se quiere más color, gratinar solo 1–2 minutos vigilando el azúcar."
+        },
+        {
+          "line": 72,
+          "text": "- [Salsa teriyaki base](../12_Plantillas/02_Salsas/salsa_teriyaki_base.md)"
+        }
+      ],
+      "tree": {
+        "type": "all",
+        "presence": "required",
+        "children": [
+          {
+            "type": "atom",
+            "label": "salsa de soja clara",
+            "presence": "required"
+          },
+          {
+            "type": "atom",
+            "label": "mirin",
+            "presence": "required"
+          },
+          {
+            "type": "atom",
+            "label": "agua",
+            "presence": "required"
+          },
+          {
+            "type": "atom",
+            "label": "jengibre",
+            "presence": "required"
+          },
+          {
+            "type": "atom",
+            "label": "ajo",
+            "presence": "required"
+          }
+        ]
+      },
+      "reference": {
+        "path": "12_Plantillas/02_Salsas/salsa_teriyaki_base.md",
+        "id": "PLA-0012",
+        "line": 72
+      },
+      "allocation": {
+        "kind": "unknown_parts",
+        "lines": [
+          47,
+          49
+        ]
+      }
+    },
+    {
+      "id": "R2a",
+      "recipe_id": "REC-0158",
+      "path": "01_Arroces/arroz_meloso_de_calabaza_y_setas.md",
+      "positions": [
+        6
+      ],
+      "evidence": [
+        {
+          "line": 40,
+          "text": "- 950–1150 ml de caldo vegetal caliente, ajustables"
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "caldo vegetal caliente",
+        "presence": "required",
+        "quantity_scope": "base",
+        "conditions": [
+          {
+            "scope": "adjustment",
+            "text": "ajustables"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R2b",
+      "recipe_id": "REC-0158",
+      "path": "01_Arroces/arroz_meloso_de_calabaza_y_setas.md",
+      "positions": [
+        7
+      ],
+      "evidence": [
+        {
+          "line": 41,
+          "text": "- 1 ramita pequeña de tomillo opcional"
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "tomillo",
+        "presence": "optional"
+      }
+    },
+    {
+      "id": "R3a",
+      "recipe_id": "REC-0174",
+      "path": "02_Pastas/espaguetis_con_gambas_y_limon.md",
+      "positions": [
+        1
+      ],
+      "evidence": [
+        {
+          "line": 34,
+          "text": "- 250 g de gambas peladas y limpias, refrigeradas o descongeladas en frío"
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "gambas",
+        "presence": "required",
+        "qualifiers": [
+          "peladas",
+          "limpias"
+        ],
+        "conditions": [
+          {
+            "scope": "preparation",
+            "text": "refrigeradas o descongeladas en frío"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R3b",
+      "recipe_id": "REC-0174",
+      "path": "02_Pastas/espaguetis_con_gambas_y_limon.md",
+      "positions": [
+        5
+      ],
+      "evidence": [
+        {
+          "line": 38,
+          "text": "- 1 cucharada de perejil fresco picado, opcional"
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "perejil",
+        "presence": "optional"
+      }
+    },
+    {
+      "id": "R3c",
+      "recipe_id": "REC-0174",
+      "path": "02_Pastas/espaguetis_con_gambas_y_limon.md",
+      "positions": [
+        6
+      ],
+      "evidence": [
+        {
+          "line": 39,
+          "text": "- 1 pizca de guindilla, opcional"
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "guindilla",
+        "presence": "optional"
+      }
+    },
+    {
+      "id": "R4a",
+      "recipe_id": "REC-0035",
+      "path": "03_Legumbres/hummus_de_garbanzos.md",
+      "positions": [
+        0
+      ],
+      "evidence": [
+        {
+          "line": 34,
+          "text": "- 400 g de garbanzos cocidos, escurridos;"
+        },
+        {
+          "line": 48,
+          "text": "Escurrir los garbanzos. Si proceden de una conserva, enjuagarlos si se desea moderar la sal. Comprobar que estén muy tiernos: deben aplastarse fácilmente entre los dedos; si conservan un centro firme, cocerlos un poco más en agua limpia, escurrir y dejar que pierdan el calor intenso antes del triturado. Reservar líquido de cocción apto para consumo si se desea utilizarlo en lugar de parte del agua. Exprimir el limón y preparar el tahini."
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "garbanzos",
+        "presence": "required",
+        "qualifiers": [
+          "cocidos",
+          "escurridos"
+        ],
+        "conditions": [
+          {
+            "scope": "preparation",
+            "text": "si conservan un centro firme, cocerlos un poco más en agua limpia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R5a",
+      "recipe_id": "REC-0220",
+      "path": "04_Verduras/gazpacho_andaluz_de_tomate_y_pimiento.md",
+      "positions": [
+        4
+      ],
+      "evidence": [
+        {
+          "line": 36,
+          "text": "- ½ diente de ajo sin germen, opcional;"
+        },
+        {
+          "line": 47,
+          "text": "2. Trocear las hortalizas y triturarlas con ajo opcional y parte del agua hasta una mezcla fina."
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "ajo",
+        "presence": "optional"
+      }
+    },
+    {
+      "id": "R5b",
+      "recipe_id": "REC-0220",
+      "path": "04_Verduras/gazpacho_andaluz_de_tomate_y_pimiento.md",
+      "positions": [
+        6
+      ],
+      "evidence": [
+        {
+          "line": 38,
+          "text": "- 20 ml de vinagre de vino, ajustables;"
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "vinagre de vino",
+        "presence": "required",
+        "quantity_scope": "base",
+        "conditions": [
+          {
+            "scope": "adjustment",
+            "text": "ajustables"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R5c",
+      "recipe_id": "REC-0220",
+      "path": "04_Verduras/gazpacho_andaluz_de_tomate_y_pimiento.md",
+      "positions": [
+        7
+      ],
+      "evidence": [
+        {
+          "line": 39,
+          "text": "- 80–150 ml de agua muy fría;"
+        },
+        {
+          "line": 47,
+          "text": "2. Trocear las hortalizas y triturarlas con ajo opcional y parte del agua hasta una mezcla fina."
+        },
+        {
+          "line": 49,
+          "text": "4. Ajustar espesor con el agua restante; pasar por colador fino solo si se desea una textura más lisa."
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "agua muy fría",
+        "presence": "required"
+      },
+      "allocation": {
+        "kind": "unknown_parts",
+        "lines": [
+          47,
+          49
+        ]
+      }
+    },
+    {
+      "id": "R6a",
+      "recipe_id": "REC-321",
+      "path": "09_Bebidas/limonada_de_jengibre_y_romero.md",
+      "positions": [
+        1
+      ],
+      "evidence": [
+        {
+          "line": 32,
+          "text": "- 750 ml de agua potable en total"
+        },
+        {
+          "line": 43,
+          "text": "2. Calentar 250 ml del agua con el jengibre y el romero, retirar del calor y tapar 6–8 minutos."
+        },
+        {
+          "line": 45,
+          "text": "4. Mezclar con los 500 ml de agua restante fría y enfriar rápidamente."
+        },
+        {
+          "line": 46,
+          "text": "5. Añadir el zumo de limón cuando la mezcla esté fría; probar y ajustar acidez, dulzor y dilución."
+        }
+      ],
+      "tree": {
+        "type": "atom",
+        "label": "agua potable",
+        "presence": "required"
+      },
+      "allocation": {
+        "kind": "total_parts",
+        "total_line": 32,
+        "parts": [
+          {
+            "value": "250",
+            "unit": "ml",
+            "line": 43
+          },
+          {
+            "value": "500",
+            "unit": "ml",
+            "line": 45
+          }
+        ]
+      },
+      "adjustment_line": 46
+    }
+  ]
+}
