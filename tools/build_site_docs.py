@@ -104,7 +104,7 @@ def version_application_assets() -> None:
     """Versionar el grafo de recursos estáticos sin modificar las fuentes."""
     assets = SITE_DOCS / "assets"
     names = ("culinary-explorer-ui.mjs", "culinary-explorer-search.mjs",
-             "culinary-explorer.css", "recipe-assistant-ui.mjs",
+             "culinary-explorer.css", "culinary-knowledge-ui.mjs", "recipe-assistant-ui.mjs",
              "recipe-assistant-session.mjs", "recipe-assistant-feedback.mjs", "recipe-assistant-confirm.mjs", "recipe-assistant-scaling.mjs", "recipe-assistant-markdown.mjs",
              "recipe-assistant.css", "culinary-pantry.css", "culinary-pantry-ui.mjs",
              "culinary-pantry-model.mjs", "culinary-pantry-persistence.mjs", "culinary-pantry-transfer.mjs",
@@ -143,11 +143,13 @@ def build_explorer_page() -> None:
     from build_recipe_index import build_index, serialize
     from build_culinary_explorer import build_explorer
     from build_recipe_assistant import build_assistant
+    from build_culinary_knowledge import build_knowledge
 
     projection = serialize_projection(build_projection(ROOT)).encode("utf-8")
     index = serialize(build_index(projection)).encode("utf-8")
     catalog = build_explorer(index, SITE_DOCS)
     (SITE_DOCS / "culinary_explorer.json").write_bytes(serialize(catalog).encode("utf-8"))
+    (SITE_DOCS / "culinary_knowledge.json").write_bytes(build_knowledge(ROOT, SITE_DOCS, projection, index, catalog))
     shutil.copy2(ROOT / "tools/templates/culinary-explorer.html",
                  SITE_DOCS / "culinary-explorer.html")
     files = build_assistant(index, SITE_DOCS, lambda commit, path: snapshot_bytes(ROOT, commit, path))
