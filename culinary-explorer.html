@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culinary Explorer | NovaCoquinaria</title>
+<link rel="stylesheet" href="assets/culinary-explorer.a9f0ad5823273321f065.css">
+<script type="module" src="assets/culinary-explorer-ui.a9f0ad5823273321f065.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<main id="main-content" tabindex="-1">
+<header><a href="index.html">NovaCoquinaria</a><h1>Explorador culinario</h1><p><a href="culinary-pantry.html">Mi despensa</a> · <a href="culinary-planner.html">Mi planificador</a></p>
+<p>Encuentra recetas por título, ingredientes mencionados y módulo culinario.</p></header>
+<p class="notice">Las menciones no acreditan disponibilidad, compatibilidad ni seguridad alimentaria. La evidencia de elaboración no valida necesariamente la fórmula actual.</p>
+<noscript>Activa JavaScript para consultar el catálogo.</noscript>
+<nav class="actions" aria-label="Modo de exploración"><button id="mode-recipes" type="button" aria-pressed="true">Recetas</button><button id="mode-knowledge" type="button" aria-pressed="false" disabled>Conocimiento</button></nav>
+<div id="recipe-mode">
+<p id="pantry-notice" role="status"></p>
+<form id="filters">
+<fieldset id="controls" disabled>
+<legend>Buscar recetas</legend>
+<div class="fields">
+<label>Título <input id="title" type="text" placeholder="Ej. arroz"></label>
+<label>Modalidad del título <select id="title-mode"><option value="terms">Términos completos</option><option value="exact">Título exacto</option></select></label>
+<label>Ingredientes mencionados (uno por línea) <textarea id="ingredients" rows="3" placeholder="ajo&#10;salsa de soja"></textarea></label>
+<label>Módulo <select id="module"><option value="">Todos</option></select></label>
+<label>Evidencia de elaboración <select id="evidence"><option value="">Todas</option><option value="prepared">Elaboración registrada</option><option value="pending">Pendiente de prueba</option><option value="unknown">Desconocida</option></select></label>
+</div>
+<p class="help">Todos los ingredientes introducidos deben aparecer en la receta. Se conservan los acentos; no se amplían sinónimos ni plurales.</p>
+<div class="actions"><button type="submit">Buscar</button><button type="reset" class="secondary">Limpiar filtros</button></div>
+</fieldset>
+</form>
+<p id="status" role="status" aria-live="polite" aria-atomic="true">Cargando catálogo…</p>
+<section aria-labelledby="results-heading" id="results-section" hidden>
+<h2 id="results-heading" tabindex="-1">Resultados</h2>
+<div id="results" class="results"></div>
+<nav aria-label="Paginación" id="pagination" hidden><button id="prev" type="button">Anterior</button><span id="page"></span><button id="next" type="button">Siguiente</button></nav>
+</section>
+</div>
+<section id="knowledge-mode" aria-labelledby="knowledge-heading" hidden>
+<h2 id="knowledge-heading" tabindex="-1">Conocimiento culinario</h2>
+<p class="notice">Las referencias documentales no acreditan aplicación culinaria, equivalencia ni experiencia doméstica.</p>
+<form id="knowledge-filters"><fieldset id="knowledge-controls" disabled><legend>Buscar conocimiento</legend><div class="fields"><label>Título o identificador <input id="knowledge-search" type="search"></label><label>Tipo <select id="knowledge-kind"><option value="">Todos</option><option value="receta">Recetas</option><option value="tecnica">Técnicas</option><option value="plantilla">Plantillas</option></select></label></div></fieldset></form>
+<p id="knowledge-status" role="status" aria-live="polite"></p><button id="knowledge-retry" type="button" hidden>Reintentar</button>
+<section id="knowledge-results-section" aria-labelledby="knowledge-results-heading" hidden><h3 id="knowledge-results-heading" tabindex="-1">Resultados de conocimiento</h3><div id="knowledge-results" class="results"></div><nav id="knowledge-pagination" aria-label="Paginación de conocimiento" hidden><button id="knowledge-prev" type="button">Anterior</button><span id="knowledge-page"></span><button id="knowledge-next" type="button">Siguiente</button></nav></section>
+<section id="knowledge-detail" hidden aria-labelledby="knowledge-detail-heading"><h3 id="knowledge-detail-heading" tabindex="-1"></h3><div id="knowledge-detail-content"></div></section>
+</section>
+<footer id="provenance"></footer>
+</main></body></html>
