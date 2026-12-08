@@ -98,8 +98,10 @@ def exercise(base=DEFAULT_BASE):
                         if page.locator("#step-title").count() == 0:
                             raise AssertionError("Recipe selected from Explorer lacks guided steps")
                         # La selección para Planner es temporal, no crea entradas persistentes.
-                        page.once("dialog", lambda dialog: dialog.accept())
                         page.locator("#plan-recipe").click()
+                        expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+                        expect(page.locator("#assistant-confirm-title")).to_have_text("Abrir el planificador")
+                        page.locator("#assistant-confirm-accept").click()
                         expect(page).to_have_url(urljoin(base, "culinary-planner.html"))
                         expect(page.locator("#entry-controls")).to_be_enabled(timeout=20000)
                         expect(page.locator("#entry-source")).to_contain_text("Receta seleccionada")
@@ -122,8 +124,10 @@ def exercise(base=DEFAULT_BASE):
                         expect(page.locator("#send-shopping")).to_be_disabled()
                         checks.first.check()
                         expect(page.locator("#send-shopping")).to_be_enabled()
-                        page.once("dialog", lambda dialog: dialog.accept())
                         page.locator("#send-shopping").click()
+                        expect(page.locator("#assistant-confirm-dialog")).to_be_visible()
+                        expect(page.locator("#assistant-confirm-title")).to_have_text("Abrir compras")
+                        page.locator("#assistant-confirm-accept").click()
                         expect(page).to_have_url(urljoin(base, "culinary-shopping.html"))
                         expect(page.locator("#recipe-review")).to_be_visible(timeout=20000)
                         expect(page.locator("#review-items fieldset")).to_have_count(1)
