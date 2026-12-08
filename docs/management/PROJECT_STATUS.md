@@ -2,9 +2,9 @@
 id: DOC-0011
 titulo: Estado del Proyecto
 tipo: gestion
-version: 3.9
+version: 4.0
 estado: estable
-ultima_revision: 2026-11-22
+ultima_revision: 2026-12-08
 ---
 
 # Estado del Proyecto
@@ -30,11 +30,11 @@ No documenta la evolución histórica del proyecto ni planifica su futuro.
 |---------|-------|
 | Proyecto | NovaCoquinaria |
 | Sistema | GASTRO (SGCC) |
-| Versión publicada | **v1.7.0 — Culinary Applications & Workflows** |
+| Versión publicada | **v1.8.0 — Culinary Quality & Recipe Assistant** |
 | Estado | 🟢 Desarrollo activo |
-| Fase | Consolidación y explotación del conocimiento |
+| Fase | CKR-01 — diagnóstico de utilidad y fiabilidad |
 | Madurez global | Pendiente de reevaluación con auditoría actualizada |
-| Próximo objetivo | Revisar decisión RPC-D y alcance CPFL-A (ciclo de observación de preparaciones reales; sin función nueva aprobada) |
+| Próximo objetivo | Ejecutar diagnóstico CKR-01 tras revisión de su protocolo; sin nueva función aprobada |
 
 ---
 
@@ -49,6 +49,12 @@ Tras completar este marco de especificaciones (v1.5.0), el proyecto ha iniciado 
 El sistema de auditoría del conocimiento permite medir automáticamente la cobertura estructural, la madurez y la reutilización del conocimiento por dominios culinarios, facilitando la planificación de futuras ampliaciones.
 
 ---
+
+## Corte vigente — 2026-12-08
+
+La release v1.8.0 está publicada; #417 sincronizó la documentación y los workflows de main finalizaron correctamente. Las cinco aplicaciones cuentan con aceptación pública acotada PUB-01–PUB-07; Recipe Assistant añade aceptación dirigida comunicada de 18/18 casos de escritorio, 6/6 de Android y dos controles visuales. No equivale a prueba doméstica ni certificación exhaustiva. Los cortes fechados posteriores son históricos.
+
+La [definición CKR](./DEFINICION_CULINARY_KNOWLEDGE_RELIABILITY.md) y el [protocolo CKR-01](./PROTOCOLO_CKR_01_UTILIDAD_FIABILIDAD.md) establecen el diagnóstico acotado; las fases siguientes no están autorizadas.
 
 ## Corte de suficiencia práctica y decisión RPC-D — 2026-11-22
 
@@ -131,10 +137,10 @@ La PR #303 integra Culinary Planner 0.1.0 en el commit `fd3ddc760788dc0a61749c51
 | Requisitos culinarios | 🟡 Viabilidad representacional acotada; entrega diferida |
 | Reconocimiento de requisitos | 🟡 Viabilidad técnica acotada; entrega diferida |
 | Culinary Explorer 0.1.0 | 🟢 Publicado; aceptación técnica acotada |
-| Culinary Recipe Assistant 0.1.0 | 🟢 Publicado; funcionamiento comunicado tras #284 |
-| Culinary Pantry 0.1.0 | 🟢 Integrado y desplegado; prueba pública pendiente |
-| Culinary Shopping 0.1.0 | 🟢 Integrado y desplegado; aceptación técnica dirigida, prueba pública pendiente |
-| Culinary Planner 0.1.0 | 🟢 Implementado y desplegado, con CI dirigido satisfactorio; prueba manual pública pendiente |
+| Culinary Recipe Assistant 0.1.0 | 🟢 Publicado; aceptación dirigida en v1.8.0 |
+| Culinary Pantry 0.1.0 | 🟢 Publicado; aceptación pública acotada |
+| Culinary Shopping 0.1.0 | 🟢 Publicado; aceptación pública acotada |
+| Culinary Planner 0.1.0 | 🟢 Publicado; aceptación pública acotada |
 | Plataforma software | ⚪ Backend y Runtime planificados |
 
 ---
@@ -184,7 +190,7 @@ Actualmente el SGCC permite:
 
 ## Próximo objetivo
 
-Ejecutar el protocolo manual de aceptación de las cinco aplicaciones y evaluar la siguiente prioridad, conservando la evidencia experimental y la deuda registrada. No se compromete nueva release. La [consolidación del conocimiento](./CONSOLIDACION_CONOCIMIENTO.md) define los incrementos y sus condiciones de aceptación. Las recetas nuevas se incorporarán de forma selectiva según experiencia, carencias y reutilización.
+Evaluar los doce casos de uso CKR-01, conservando evidencia experimental y deuda registrada. No se compromete nueva release. La [consolidación del conocimiento](./CONSOLIDACION_CONOCIMIENTO.md) define los incrementos y sus condiciones de aceptación. Las recetas nuevas se incorporarán de forma selectiva según experiencia, carencias y reutilización.
 
 ---
 
@@ -257,7 +263,7 @@ El [Kit de continuidad 3.0.0](./NOVACOQUINARIA_KIT_CONTINUITY.md) prevalece sobr
 | Automatización | 🟢 Alto |
 | Knowledge Graph | 🟢 Alto |
 | Conocimiento culinario | 🟡 Medio |
-| Plataforma | ⚪ Inicial |
+| Plataforma | 🟢 Aplicaciones estáticas consolidadas en alcance acotado; backend no seleccionado |
 
 ---
 

@@ -2,9 +2,9 @@
 id: DOC-0016
 titulo: Roadmap
 tipo: gestion
-version: 2.20
+version: 2.21
 estado: estable
-ultima_revision: 2026-11-22
+ultima_revision: 2026-12-08
 ---
 
 # Roadmap
@@ -209,7 +209,11 @@ Continuará evolucionando de forma permanente.
 
 ---
 
-# Capacidad prioritaria: consolidación y explotación del conocimiento
+# Capacidad prioritaria vigente: fiabilidad operacional del conocimiento
+
+CKR-01 es el diagnóstico acotado aprobado provisionalmente tras v1.8.0. Véanse [definición](./DEFINICION_CULINARY_KNOWLEDGE_RELIABILITY.md) y [protocolo](./PROTOCOLO_CKR_01_UTILIDAD_FIABILIDAD.md). CKR-02–05 son hipótesis de evolución sujetas a decisión posterior; no se selecciona todavía motor, backend ni release.
+
+# Consolidación y explotación del conocimiento — antecedentes
 
 **Estado:** 🟡 Recuperación textual acotada publicada en v1.6.0; compatibilidad culinaria investigada; modelo de requisitos contrastado de forma manual; reconocimiento determinista contrastado de forma acotada; integración diferida.
 
@@ -229,25 +233,23 @@ El [alcance de recuperación textual](./ALCANCE_RECUPERACION_TEXTUAL.md) registr
 ## Explotación práctica
 
 - Culinary Explorer 0.1.0: datos, búsqueda, interfaz e integración publicados; aceptación técnica acotada cerrada.
-- [Culinary Recipe Assistant](./ALCANCE_CULINARY_RECIPE_ASSISTANT.md): 0.1.0 integrado y desplegado en gh-pages; aceptación técnica dirigida superada y funcionamiento público comunicado tras #284.
-- [Culinary Pantry](./ALCANCE_CULINARY_PANTRY.md): 0.1.0 integrado y desplegado; inventario declarado, persistencia local y búsqueda por menciones, prueba pública pendiente.
-- [Culinary Shopping](./ALCANCE_CULINARY_SHOPPING.md): 0.1.0 integrado y desplegado; listas y transferencias revisadas, aceptación técnica dirigida superada, uso público pendiente.
-- [Culinary Planner](./ALCANCE_CULINARY_PLANNER.md): 0.1.0 integrado en main tras #303 y contrastado mediante CI; despliegue verificado, prueba manual pública pendiente. Planificación manual por fecha, recetas vinculadas o platos libres, sin inferir cocinabilidad, nutrición, faltantes ni disponibilidad.
+- [Culinary Recipe Assistant](./ALCANCE_CULINARY_RECIPE_ASSISTANT.md): 0.1.0 integrado y desplegado en gh-pages; aceptación técnica dirigida superada y aceptación dirigida consolidada en v1.8.0.
+- [Culinary Pantry](./ALCANCE_CULINARY_PANTRY.md): 0.1.0 integrado y desplegado; inventario declarado, persistencia local y búsqueda por menciones, aceptación pública acotada PUB-01–PUB-07.
+- [Culinary Shopping](./ALCANCE_CULINARY_SHOPPING.md): 0.1.0 integrado y desplegado; listas y transferencias revisadas, aceptación técnica dirigida superada, aceptación pública acotada PUB-01–PUB-07.
+- [Culinary Planner](./ALCANCE_CULINARY_PLANNER.md): 0.1.0 integrado en main tras #303 y contrastado mediante CI; despliegue verificado, aceptación pública acotada PUB-01–PUB-07. Planificación manual por fecha, recetas vinculadas o platos libres, sin inferir cocinabilidad, nutrición, faltantes ni disponibilidad.
 - [Consolidación de recorridos culinarios](./REVISION_ESTRATEGICA_APLICACIONES_CULINARIAS.md): unidades A–D completas en alcance dirigido; aceptación pública funcional acotada PUB-01–PUB-07 comunicada y registrada mediante #335, con cierre CWC-12 documentado y límites expresos. No implica auditoría exhaustiva ni nueva release.
 
 # Capacidades futuras
 
 ## Plataforma software
 
-**Estado:** ⚪ Planificada
+**Estado:** Aplicaciones estáticas publicadas; backend y Runtime planificados
 
 Objetivos:
 
 - Backend
 - API
-- Gestión de despensa
-- Planificador
-- Compra inteligente
+- Evolución selectiva de despensa, planificación y compras según evidencia CKR
 
 ---
 
