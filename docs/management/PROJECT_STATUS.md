@@ -2,7 +2,7 @@
 id: DOC-0011
 titulo: Estado del Proyecto
 tipo: gestion
-version: 4.0
+version: 4.1
 estado: estable
 ultima_revision: 2026-12-08
 ---
@@ -34,7 +34,7 @@ No documenta la evolución histórica del proyecto ni planifica su futuro.
 | Estado | 🟢 Desarrollo activo |
 | Fase | CKR-01 — diagnóstico de utilidad y fiabilidad |
 | Madurez global | Pendiente de reevaluación con auditoría actualizada |
-| Próximo objetivo | Ejecutar diagnóstico CKR-01 tras revisión de su protocolo; sin nueva función aprobada |
+| Próximo objetivo | Revisar cierre documental CKR-01 y propuesta CKR-02 de requisitos culinarios |
 
 ---
 
@@ -50,7 +50,11 @@ El sistema de auditoría del conocimiento permite medir automáticamente la cobe
 
 ---
 
-## Corte vigente — 2026-12-08
+## Corte vigente — decisión CKR-01D (2026-12-08)
+
+Las PR #418 y #419 están integradas; sus tres workflows de PR respectivos finalizaron correctamente. El [diagnóstico CKR-01](./DIAGNOSTICO_CKR_01_UTILIDAD_FIABILIDAD.md) contrasta 12 casos sobre 15 recetas y 12 documentos mediante lectura e inspección estática, sin ejecución específica de navegador ni cocina doméstica. La [decisión CKR-01D](./DECISION_ESTRATEGICA_POST_CKR_01.md) propone inteligencia de requisitos en alcance reducido y contrato CKR-02 sujeto a aprobación independiente; no entrega productiva. La release sigue en v1.8.0.
+
+## Corte de inicio CKR — 2026-12-08
 
 La release v1.8.0 está publicada; #417 sincronizó la documentación y los workflows de main finalizaron correctamente. Las cinco aplicaciones cuentan con aceptación pública acotada PUB-01–PUB-07; Recipe Assistant añade aceptación dirigida comunicada de 18/18 casos de escritorio, 6/6 de Android y dos controles visuales. No equivale a prueba doméstica ni certificación exhaustiva. Los cortes fechados posteriores son históricos.
 
@@ -190,7 +194,7 @@ Actualmente el SGCC permite:
 
 ## Próximo objetivo
 
-Evaluar los doce casos de uso CKR-01, conservando evidencia experimental y deuda registrada. No se compromete nueva release. La [consolidación del conocimiento](./CONSOLIDACION_CONOCIMIENTO.md) define los incrementos y sus condiciones de aceptación. Las recetas nuevas se incorporarán de forma selectiva según experiencia, carencias y reutilización.
+Revisar la decisión CKR-01D y, si se aprueba, definir exclusivamente el contrato operacional CKR-02, conservando evidencia experimental y deuda registrada. No se compromete nueva release. La [consolidación del conocimiento](./CONSOLIDACION_CONOCIMIENTO.md) define los incrementos y sus condiciones de aceptación. Las recetas nuevas se incorporarán de forma selectiva según experiencia, carencias y reutilización.
 
 ---
 
