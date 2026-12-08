@@ -32,7 +32,8 @@ def exercise(site):
                     expect(page.locator("#results article").first).to_be_visible()
                     assert not requests
                     page.locator("#mode-knowledge").click()
-                    expect(page.locator("#knowledge-controls")).to_be_enabled()
+                    expect(page.locator("#knowledge-search")).to_be_enabled()
+                    expect(page.locator("#knowledge-kind")).to_be_enabled()
                     expect(page.locator("#knowledge-status")).to_contain_text(str(len(raw["nodes"]))+" documentos")
                     assert len(requests)==1
                     page.locator("#knowledge-kind").select_option("tecnica")
@@ -89,7 +90,9 @@ def exercise(site):
                     expect(page.locator("#mode-knowledge")).to_be_enabled()
                     page.locator("#mode-knowledge").click()
                     expect(page.locator("#knowledge-status")).to_contain_text("No se pudo cargar")
-                    expect(page.locator("#knowledge-controls")).to_be_disabled()
+                    expect(page.locator("#knowledge-controls")).to_have_attribute("disabled","")
+                    expect(page.locator("#knowledge-search")).to_be_disabled()
+                    expect(page.locator("#knowledge-kind")).to_be_disabled()
                     page.locator("#mode-recipes").click()
                     expect(page.locator("#results article").first).to_be_visible()
                     page.close()
