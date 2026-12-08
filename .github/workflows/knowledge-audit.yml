@@ -133,6 +133,15 @@ jobs:
         run: python tools/experiment_requirements_recognition.py --output site/knowledge-audit/requirements_recognition_experiment.json
       - name: Experiment with traced CKR requirements explanations
         run: python tools/experiment_ckr03_requirements.py --output site/knowledge-audit/ckr03_requirements_experiment.json
+      - name: Contrast local CRK bidirectional view
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          python tools/experiment_crk03.py --output "$dir/view.json"
+          python tools/experiment_crk03.py --output "$dir/repeat.json"
+          cmp "$dir/view.json" "$dir/repeat.json"
       - name: Upload baseline reports
         uses: actions/upload-artifact@v4
         with:
