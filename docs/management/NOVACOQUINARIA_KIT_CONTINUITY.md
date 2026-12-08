@@ -2,12 +2,22 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.6.0
+version: 3.7.0
 estado: estable
 ultima_revision: 2026-12-08
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — CKR-04A (08-12-2026)
+
+La [PR #424](https://github.com/fran-eliot/NovaCoquinaria/pull/424) está fusionada en main (d27687ff3fc7fcfb947f93da611893d4c0139d41). Los tres workflows y el paso específico de Chromium concluyeron en success. Release vigente: v1.8.0.
+
+- [Contrato CKR-02](./CONTRATO_OPERACIONAL_CKR_02_REQUISITOS.md), [piloto CKR-03](./PILOTO_CKR_03_REQUISITOS.md) y [evaluación](./EVALUACION_CKR_03_UTILIDAD_SOSTENIBILIDAD.md): 21 afirmaciones, 16/50 ocurrencias revisadas, 28/28 controles; utilidad documental alta en tres casos y moderada en otros tres.
+- [CKR-04A](./VISTA_EXPERIMENTAL_CKR_04A.md): seis vistas locales con evidencia y abstención; 173 pruebas unitarias y contraste dirigido en Chromium superados. No integrada en Recipe Assistant ni publicada.
+- [Protocolo de coste editorial](./PROTOCOLO_CKR_04A_COSTE_EDITORIAL.md): muestra acotada y criterios prospectivos de fiabilidad, utilidad, mantenimiento y coste. Aún no se acredita sostenibilidad humana ni se autoriza CKR-04B. Sin pruebas de cocina requeridas.
+
+---
 
 ## Estado vigente — Decisión CKR-01D (08-12-2026)
 
