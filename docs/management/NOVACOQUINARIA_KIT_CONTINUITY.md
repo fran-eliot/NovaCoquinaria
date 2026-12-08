@@ -2,12 +2,22 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.7.0
+version: 3.8.0
 estado: estable
 ultima_revision: 2026-12-08
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — Definición CRK (08-12-2026)
+
+La [PR #426](https://github.com/fran-eliot/NovaCoquinaria/pull/426) está integrada en main (5ac72df1d07869f1219c2a5cf47a904feb6ca145); sus tres workflows finalizaron en success. Release vigente: v1.8.0.
+
+- [Resultados CKR-04A](./RESULTADOS_CKR_04A_COSTE_EDITORIAL.md): beneficio semántico diferencial estimado en tres de cuatro casos; cuatro rechazos de fuente obsoleta; coste humano NE; conservar prototipo local, no iniciar CKR-04B.
+- [Definición Culinary Reusable Knowledge](./DEFINICION_CULINARY_REUSABLE_KNOWLEDGE.md): 52 técnicas, 33 plantillas, 504/590 recetas con enlace a técnica y 70/590 con enlace a plantilla. Enlace no equivale a uso demostrado.
+- CRK-01 propuesto: consulta documental directa e inversa en cuatro familias, máximo doce recetas, cuatro negativos. Sin autorización de implementación, nueva release, ampliación de recetario ni pruebas domésticas.
+
+---
 
 ## Estado vigente — CKR-04A (08-12-2026)
 
