@@ -2,12 +2,23 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.8.0
+version: 3.9.0
 estado: estable
 ultima_revision: 2026-12-08
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — CRK-04A validada (08-12-2026)
+
+La [PR #431](https://github.com/fran-eliot/NovaCoquinaria/pull/431) está fusionada en main (376d1edf9de9d6d36acc25c942a5659dfa68f6ad); los tres workflows y el paso específico Chromium concluyeron en success. Release vigente: v1.8.0.
+
+- [CRK-01](./CONTRASTE_CRK_01_CONOCIMIENTO_REUTILIZABLE.md) y [CRK-02](./CONTRATO_CRK_02_CONSULTA_BIDIRECCIONAL.md): contraste documental, contrato de identidad y dirección de referencia.
+- [CRK-03](./PILOTO_CRK_03_CONSULTA_BIDIRECCIONAL.md): 675 activos, 820 ocurrencias (707 receta → documento, 113 documento → receta), 772 pares dirigidos; representación determinista sin anotaciones.
+- [CRK-04A](./VISTA_EXPERIMENTAL_CRK_04A.md): 676 páginas locales, 182 pruebas unitarias y contraste de navegador superados. No integrada en portal.
+- [Evaluación CRK-04B](./EVALUACION_CRK_04B_INTEGRACION_EXPLORER.md): propuesta de modo Conocimiento en Explorer con carga diferida, sin duplicar búsqueda de recetas; integración y nueva release pendientes de aprobación.
+
+---
 
 ## Estado vigente — Definición CRK (08-12-2026)
 
