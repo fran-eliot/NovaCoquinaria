@@ -2,7 +2,7 @@
 id: DOC-0016
 titulo: Roadmap
 tipo: gestion
-version: 2.21
+version: 2.22
 estado: estable
 ultima_revision: 2026-12-08
 ---
@@ -211,7 +211,7 @@ Continuará evolucionando de forma permanente.
 
 # Capacidad prioritaria vigente: fiabilidad operacional del conocimiento
 
-CKR-01 es el diagnóstico acotado aprobado provisionalmente tras v1.8.0. Véanse [definición](./DEFINICION_CULINARY_KNOWLEDGE_RELIABILITY.md) y [protocolo](./PROTOCOLO_CKR_01_UTILIDAD_FIABILIDAD.md). CKR-02–05 son hipótesis de evolución sujetas a decisión posterior; no se selecciona todavía motor, backend ni release.
+CKR-01 es el diagnóstico acotado aprobado provisionalmente tras v1.8.0. Véanse [definición](./DEFINICION_CULINARY_KNOWLEDGE_RELIABILITY.md) y [protocolo](./PROTOCOLO_CKR_01_UTILIDAD_FIABILIDAD.md). La [decisión CKR-01D](./DECISION_ESTRATEGICA_POST_CKR_01.md) propone priorizar inteligencia de requisitos culinarios, comenzando por una explicación trazable y acotada, con conocimiento reutilizable como alternativa si el coste es excesivo. CKR-02 requiere aprobación independiente y se limita a un contrato documental; CKR-03–05 siguen condicionadas. No se selecciona motor, backend ni release.
 
 # Consolidación y explotación del conocimiento — antecedentes
 

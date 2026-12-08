@@ -2,12 +2,23 @@
 id: DOC-CONTINUIDAD-2026
 titulo: Kit de continuidad de NovaCoquinaria
 tipo: gestion
-version: 3.5.0
+version: 3.6.0
 estado: estable
-ultima_revision: 2026-12-07
+ultima_revision: 2026-12-08
 ---
 
 # Kit de continuidad de NovaCoquinaria
+
+## Estado vigente — Decisión CKR-01D (08-12-2026)
+
+Este corte prevalece sobre los registros históricos. La última release publicada sigue siendo v1.8.0. La [PR #419](https://github.com/fran-eliot/NovaCoquinaria/pull/419) está fusionada en `main` (`d99c23e201dbeebca015678c3858dc34fbbb2348`); los tres workflows de PR concluyeron en success, al igual que los de #418 tras corregir un enlace.
+
+- [Definición CKR](./DEFINICION_CULINARY_KNOWLEDGE_RELIABILITY.md) y [protocolo](./PROTOCOLO_CKR_01_UTILIDAD_FIABILIDAD.md): 15 recetas, 12 documentos, 12 casos de uso; estudio sin necesidad de cocinar.
+- [Diagnóstico](./DIAGNOSTICO_CKR_01_UTILIDAD_FIABILIDAD.md): seis casos R3, cinco R2 y uno R1 en conocimiento; diez R2 y dos R1 en capacidad operacional por inspección estática; doce recorridos dinámicos NE. Nueve limitaciones. No extrapolar al corpus.
+- [Decisión CKR-01D](./DECISION_ESTRATEGICA_POST_CKR_01.md): propuesta de cierre documental y prioridad condicional de inteligencia de requisitos; CKR-02 limitado a contrato y seis recetas, con aprobación independiente. No repetir reconocimiento global CCE/CRM/CRR ni seleccionar nueva infraestructura. Conocimiento reutilizable es alternativa si no se demuestra viabilidad.
+- Método: ramas temáticas y PR con títulos y descripciones en español; el propietario revisa, fusiona y elimina ramas, y decide nuevas releases. Markdown canónico, preservar evidencia, variantes y mejores versiones.
+
+---
 
 ## Estado vigente — Publicación v1.8.0 (07-12-2026)
 
