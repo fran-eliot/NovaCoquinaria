@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWI-03B · Contraste local</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f8f5ef;color:#30251e;margin:0}main{max-width:900px;margin:auto;padding:20px}section,fieldset{background:white;border:1px solid #c9b8a5;border-radius:12px;padding:16px;margin:12px 0}fieldset{min-width:0}legend{font-weight:bold}label{display:block;margin:10px 0}input,button,select{font:inherit}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}input[type=text],select{width:100%;padding:8px;border:1px solid #857668;border-radius:5px}button{padding:10px 15px;border:1px solid #71452c;border-radius:8px;background:#71452c;color:white;margin:5px 5px 5px 0;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1460a7;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{display:block;color:#55483e}#status{font-weight:bold}h1{line-height:1.15}a{color:#71452c}
+</style>
+<main><h1>CWI-03B · Propuesta de compra</h1>
+<p>Experimento local con datos ficticios. El objetivo es revisar una propuesta de ajo para dos comidas. No se guarda ningún dato ni se conecta con las aplicaciones.</p>
+<section><h2>Sesión</h2><label>Orden de contraste<select id="order"><option value="A">T01 manual → asistido; T02 asistido → manual</option><option value="B">T01 asistido → manual; T02 manual → asistido</option></select></label><button id="start">Iniciar sesión</button><button id="cancel" disabled>Cancelar intento</button><p id="status" role="status" aria-live="polite"></p></section>
+<section id="task" hidden>
+<h2 id="heading"></h2><p id="count" aria-live="polite"></p>
+<form id="form">
+<fieldset><legend>1. Selección de comidas e ingredientes</legend><div id="rows"></div></fieldset>
+<fieldset><legend>2. Revisión de ingredientes e inventario</legend>
+<label><input id="identity" type="checkbox"> Confirmo que las ocurrencias de ajo seleccionadas corresponden al mismo ingrediente, estado y unidad de compra.</label>
+<p>Lote ficticio L: 1 diente de ajo sin preparar.</p>
+<label><input id="lot" type="checkbox"> Selecciono y confirmo este lote comparable.</label>
+<label><input id="scope" type="checkbox"> Confirmo que este lote representa las existencias declaradas para el ajo.</label>
+</fieldset>
+<fieldset id="manual"><legend>3. Propuesta manual</legend>
+<label>Necesidad conjunta (dientes)<input id="need" type="text" inputmode="numeric" autocomplete="off"></label>
+<label>Saldo a comprar (dientes)<input id="balance" type="text" inputmode="numeric" autocomplete="off"></label>
+<label>Referencia de la primera ocurrencia (clave visible)<input id="refa" type="text" autocomplete="off"></label>
+<label>Referencia de la segunda ocurrencia (clave visible)<input id="refb" type="text" autocomplete="off"></label>
+</fieldset>
+<p id="assisted" hidden>El motor calculará la propuesta y conservará las referencias seleccionadas al revisar.</p>
+<button id="review" type="submit">Revisar propuesta</button>
+</form>
+<div id="result" hidden><h3>Propuesta revisada</h3><div id="summary"></div><button id="next">Continuar</button></div>
+</section>
+<section><h2>Registro de sesión</h2><p>Acciones: cambios de controles confirmados y revisión; no pulsaciones de teclas, navegación de sesión ni lectura. Tiempo transcurrido, no tiempo humano activo. Los intentos fallidos y cancelados permanecen visibles.</p><pre id="report">Sin resultados.</pre></section></main>
+<script id="data" type="application/json">__CASE_DATA__</script>
+<script>
+"use strict";
+const cases=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+let queue=[], index=0, attempt=null, results=[], current, mode;
+const status=s=>$("status").textContent=s;
+function update(){ $("count").textContent=attempt.events.length+" acciones · "+attempt.errors+" revisiones rechazadas"; }
+function log(kind,id){if(!attempt||attempt.done)return;attempt.events.push({kind,id});update();}
+function render(){
+ if(index>=queue.length){$("task").hidden=true;$("cancel").disabled=true;$("start").disabled=false;$("order").disabled=false;status("Sesión finalizada. El registro distingue intentos completos y cancelados.");return;}
+ [current,mode]=queue[index];attempt={case:current.id,mode,events:[],errors:0,start:performance.now(),done:false};
+ $("task").hidden=false;$("form").hidden=false;$("result").hidden=true;$("cancel").disabled=false;
+ $("form").reset();$("heading").textContent=current.id+" · "+(mode==="manual"?"Manual":"Asistido");$("manual").hidden=mode!=="manual";$("assisted").hidden=mode==="manual";
+ $("rows").replaceChildren();
+ for(const entry of current.plan){
+  const area=document.createElement("section"), label=document.createElement("label"), box=document.createElement("input");box.type="checkbox";box.id="entry-"+entry.id;
+  label.append(box,document.createTextNode(" Comida "+entry.id.toUpperCase()+" · "+entry.recipe+" · "+entry.path.split("/").pop().replaceAll("_"," ").replace(".md","")));area.append(label);
+  for(const row of current.rows.filter(x=>x.entry===entry.id)){
+   const l=document.createElement("label"), c=document.createElement("input"), detail=document.createElement("small");
+   c.type="checkbox";c.id="occ-"+row.key;c.disabled=true;
+   l.append(c,document.createTextNode(" "+row.raw));detail.textContent="Clave "+row.key+" · "+row.recipe_id+" · línea "+row.start_line;l.append(detail);area.append(l);
+   box.addEventListener("change",()=>{c.disabled=!box.checked;if(!box.checked)c.checked=false;});
+  }
+  $("rows").append(area);
+ }
+ update();status("Selecciona únicamente el ajo de cada comida y revisa el lote.");
+}
+function finish(outcome){
+ attempt.done=true;results.push({case:attempt.case,mode:attempt.mode,outcome,actions:attempt.events.length,errors:attempt.errors,elapsed_ms:Math.round(performance.now()-attempt.start),events:attempt.events});
+ const completed=(c,m)=>results.find(r=>r.case===c&&r.mode===m&&r.outcome==="correct");
+ const comparisons=cases.map(c=>{const a=completed(c.id,"manual"),b=completed(c.id,"assisted");return {case:c.id,reduction:a&&b?(a.actions-b.actions)/a.actions:null};});
+ $("report").textContent=JSON.stringify({order:$("order").value,results,comparisons},null,2);
+}
+$("start").addEventListener("click",()=>{results=[];index=0;queue=cases.flatMap((c,i)=>((i===0)==($("order").value==="A")?["manual","assisted"]:["assisted","manual"]).map(m=>[c,m]));$("order").disabled=true;$("start").disabled=true;$("report").textContent="Sesión iniciada.";render();});
+$("form").addEventListener("change",e=>{if(e.target instanceof HTMLInputElement)log("change",e.target.id);});
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();log("review","review");
+ const selected=current.rows.filter(r=>$("occ-"+r.key).checked).map(r=>r.key);
+ const valid=current.plan.every(p=>$("entry-"+p.id).checked)&&selected.length===current.keys.length&&current.keys.every(k=>selected.includes(k))&&["identity","lot","scope"].every(id=>$(id).checked);
+ let manual=true;
+ if(mode==="manual")manual=$("need").value.trim()===current.oracle.requirement&&$("balance").value.trim()===current.oracle.balance&&$("refa").value.trim()===current.keys[0]&&$("refb").value.trim()===current.keys[1];
+ if(!valid||!manual){attempt.errors++;update();status("Propuesta no válida: revisa selección, confirmaciones, cantidades y referencias. El intento se ha contabilizado.");return;}
+ $("summary").replaceChildren();
+ const p=document.createElement("p");p.textContent="Necesidad: "+current.oracle.requirement+" dientes · saldo declarado: "+current.oracle.balance+" dientes";$("summary").append(p);
+ for(const r of current.oracle.contributions){const line=document.createElement("p");line.textContent=r.entry+" · "+r.recipe_id+" · "+r.path+":"+r.start_line+" · "+r.raw+" · "+r.commit;$("summary").append(line);}
+ finish("correct");$("form").hidden=true;$("result").hidden=false;$("cancel").disabled=true;status("Resultado correcto; no se ha guardado ni transferido nada.");
+});
+$("next").addEventListener("click",()=>{index++;render();});
+$("cancel").addEventListener("click",()=>{if(attempt&&!attempt.done){finish("cancelled");index++;render();}});
+</script></html>

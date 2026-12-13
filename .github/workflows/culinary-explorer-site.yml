@@ -61,6 +61,17 @@ jobs:
         run: python tools/check_crk04a_browser.py
       - name: Check integrated CRK knowledge mode
         run: python tools/check_crk04b_browser.py --site site
+      - name: Contrast local CWI-03B interaction
+        run: |
+          python tools/experiment_cwi03b.py --output /tmp/cwi03b.html
+          python tools/check_cwi03b_browser.py --html /tmp/cwi03b.html --output /tmp/cwi03b-browser.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cwi03b-local-contrast
+          path: |
+            /tmp/cwi03b.html
+            /tmp/cwi03b-browser.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: explorer-browser
